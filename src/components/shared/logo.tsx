@@ -3,36 +3,19 @@ import { cn } from "@/lib/utils";
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 48 48"
+      viewBox="0 0 32 32"
       role="img"
-      aria-label="VELORA logo"
-      className={cn("size-10", className)}
+      aria-label="VELORA monogram"
+      className={cn("size-8", className)}
+      fill="none"
     >
-      <defs>
-        <linearGradient id="velora-mark-gradient" x1="8" y1="10" x2="40" y2="40">
-          <stop offset="0%" stopColor="#6658F5" />
-          <stop offset="55%" stopColor="#8B5CF6" />
-          <stop offset="100%" stopColor="#52D6D8" />
-        </linearGradient>
-      </defs>
-      <rect width="48" height="48" rx="14" fill="#10172A" />
       <path
-        d="M12.5 15.5 24 34l11.5-18.5"
-        fill="none"
-        stroke="url(#velora-mark-gradient)"
-        strokeWidth="5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M5 6.5 16 26 27 6.5"
+        stroke="currentColor"
+        strokeWidth="1.15"
+        strokeLinecap="square"
       />
-      <path
-        d="M19 15.5 24 23.5l5-8"
-        fill="none"
-        stroke="#52D6D8"
-        strokeOpacity="0.55"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      <path d="M12.5 6.5 16 12.7l3.5-6.2" stroke="currentColor" strokeWidth="0.7" opacity="0.5" />
     </svg>
   );
 }
@@ -40,16 +23,17 @@ export function LogoMark({ className }: { className?: string }) {
 export function Logo({
   className,
   markClassName,
+  showMark = false,
 }: {
   className?: string;
   markClassName?: string;
+  showMark?: boolean;
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <LogoMark className={markClassName} />
-      <span className="font-heading text-xl font-semibold tracking-[0.18em] text-ink">
-        VELORA
-        <span className="text-cyan-brand">.</span>
+      {showMark ? <LogoMark className={markClassName} /> : null}
+      <span className="font-heading text-[1.35rem] leading-none tracking-[0.4em] uppercase">
+        Velora
       </span>
     </span>
   );

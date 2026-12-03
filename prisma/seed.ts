@@ -15,9 +15,6 @@ const prisma = new PrismaClient({
   adapter: new PrismaPg(connectionString),
 });
 
-const img = (id: string) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=80`;
-
 type SeedProduct = {
   name: string;
   slug: string;
@@ -46,42 +43,42 @@ const categories = [
   {
     name: "Women",
     slug: "women",
-    image: img("photo-1483985988355-763728e1935b"),
+    image: `/images/editorial/women.jpg`,
     description: "Elevated everyday pieces and statement silhouettes.",
     featured: true,
   },
   {
     name: "Men",
     slug: "men",
-    image: img("photo-1490578474895-699cd4e2cf59"),
+    image: `/images/editorial/men.jpg`,
     description: "Modern tailoring, streetwear and performance essentials.",
     featured: true,
   },
   {
     name: "Footwear",
     slug: "footwear",
-    image: img("photo-1542291026-7eec264c27ff"),
+    image: `/images/editorial/footwear.jpg`,
     description: "Sneakers, boots and sculptural heels built for motion.",
     featured: true,
   },
   {
     name: "Tech",
     slug: "tech",
-    image: img("photo-1505740420928-5e560c06d30e"),
+    image: `/images/editorial/tech.jpg`,
     description: "Audio, wearables and computing for a connected life.",
     featured: true,
   },
   {
     name: "Accessories",
     slug: "accessories",
-    image: img("photo-1553062407-98eeb64c6a62"),
+    image: `/images/editorial/accessories.jpg`,
     description: "Bags, eyewear and objects that finish the look.",
     featured: true,
   },
   {
     name: "Beauty",
     slug: "beauty",
-    image: img("photo-1596462502278-27bfdc403348"),
+    image: `/images/editorial/beauty.jpg`,
     description: "Clean formulas and cult-favourite rituals.",
     featured: false,
   },
@@ -108,9 +105,8 @@ const products: SeedProduct[] = [
     description:
       "Cut from heavyweight brushed organic cotton, the Halo hoodie pairs a relaxed shoulder with a sculpted hem for a silhouette that feels both cocooned and deliberate. Garment-dyed for depth of colour and finished with tonal embroidery.",
     images: [
-      img("photo-1556821840-3a63f95609a7"),
-      img("photo-1578587018452-892bacefd3f2"),
-      img("photo-1515886657613-9f3515b0c78f"),
+      `/images/products/aether-halo-oversized-hoodie.jpg`,
+      `/images/editorial/women.jpg`,
     ],
     colors: [
       { name: "Midnight", hex: "#10172A" },
@@ -138,9 +134,8 @@ const products: SeedProduct[] = [
     description:
       "A study in contrast: structured shoulders, a nipped waist and a fluid viscose blend that moves with you. Fully lined with a satin-touch finish and finished with horn-effect buttons.",
     images: [
-      img("photo-1591047139829-d91aecb6caea"),
-      img("photo-1539533018447-63fcce2678e3"),
-      img("photo-1487222477894-8943e31ef7b2"),
+      `/images/products/nova-sculpt-blazer.jpg`,
+      `/images/editorial/women.jpg`,
     ],
     colors: [
       { name: "Ink", hex: "#1B1F2A" },
@@ -167,9 +162,8 @@ const products: SeedProduct[] = [
     description:
       "Built for shifting conditions, the Motion Tech Jacket uses a three-layer recycled shell with taped seams and articulated sleeves. Pit-zips regulate heat while a hidden hood packs into the collar.",
     images: [
-      img("photo-1551028719-00167b16eac5"),
-      img("photo-1544022613-e87ca75a784a"),
-      img("photo-1608063615781-e2ef8c73d114"),
+      `/images/products/aether-motion-tech-jacket.jpg`,
+      `/images/editorial/men.jpg`,
     ],
     colors: [
       { name: "Graphite", hex: "#2E3440" },
@@ -195,9 +189,8 @@ const products: SeedProduct[] = [
     description:
       "An everyday anchor cut from 260 GSM combed cotton. The boxy body, ribbed neck and slightly dropped shoulder hold their shape wash after wash.",
     images: [
-      img("photo-1521572163474-6864f9cf17ab"),
-      img("photo-1583743814966-8936f5b7be1a"),
-      img("photo-1576566588028-4147f3842f27"),
+      `/images/products/nova-structured-tee.jpg`,
+      `/images/editorial/men.jpg`,
     ],
     colors: [
       { name: "White", hex: "#FFFFFF" },
@@ -225,9 +218,8 @@ const products: SeedProduct[] = [
     description:
       "A daily trainer with a carbon-infused plate, responsive nitrogen foam and a woven upper that disappears on foot. Designed for tempo runs, long walks and everything between.",
     images: [
-      img("photo-1542291026-7eec264c27ff"),
-      img("photo-1600185365483-26d7a4cc7519"),
-      img("photo-1595950653106-6c9ebd614d3a"),
+      `/images/products/kinetik-aero-runner.jpg`,
+      `/images/editorial/footwear.jpg`,
     ],
     colors: [
       { name: "Solar Red", hex: "#E5484D" },
@@ -255,9 +247,8 @@ const products: SeedProduct[] = [
     description:
       "Clean lines, premium leather and a sculpted rubber sole. The Form Low is the quiet flex that works with tailoring and denim alike.",
     images: [
-      img("photo-1608231387042-66d1773070a5"),
-      img("photo-1600269452121-4f2416e55c28"),
-      img("photo-1560769629-975ec94e6a86"),
+      `/images/products/kinetik-form-low-sneaker.jpg`,
+      `/images/editorial/footwear.jpg`,
     ],
     colors: [
       { name: "Bone", hex: "#EFE9DD" },
@@ -283,9 +274,8 @@ const products: SeedProduct[] = [
     description:
       "Pulse reads the room 48,000 times a second and adapts its noise cancelling in real time. Custom 40 mm drivers, spatial audio and 40-hour battery make it a companion for focus and travel.",
     images: [
-      img("photo-1505740420928-5e560c06d30e"),
-      img("photo-1583394838336-acd977736f90"),
-      img("photo-1484704849700-f032a568e944"),
+      `/images/products/lumen-pulse-anc-headphones.jpg`,
+      `/images/editorial/tech.jpg`,
     ],
     colors: [
       { name: "Midnight", hex: "#10172A" },
@@ -312,9 +302,8 @@ const products: SeedProduct[] = [
     description:
       "A titanium-framed smartwatch with a bright AMOLED display, dual-band GPS and a health suite covering sleep, heart rate variability, SpO2 and recovery. Two weeks of battery with always-on display.",
     images: [
-      img("photo-1546868871-7041f2a55e12"),
-      img("photo-1523275335684-37898b6baf30"),
-      img("photo-1508685096489-7aacd43bd3b1"),
+      `/images/products/lumen-halo-smartwatch.jpg`,
+      `/images/editorial/tech.jpg`,
     ],
     colors: [
       { name: "Titanium", hex: "#8A8F98" },
@@ -340,9 +329,8 @@ const products: SeedProduct[] = [
     description:
       "Orbis fills a room with a 360-degree soundstage and tunes itself to its surroundings. A machined aluminium body and woven acoustic fabric make it an object worth leaving out.",
     images: [
-      img("photo-1608043152269-423dbba4e7e1"),
-      img("photo-1589003077984-894e133dabab"),
-      img("photo-1572569511254-d8f925fe2cbb"),
+      `/images/products/lumen-orbis-speaker.jpg`,
+      `/images/editorial/tech.jpg`,
     ],
     colors: [
       { name: "Graphite", hex: "#31343B" },
@@ -368,9 +356,8 @@ const products: SeedProduct[] = [
     description:
       "A 14-inch workstation with a 3K OLED display, 32 GB of unified memory and all-day battery. Built for design, code and creative work without the noise.",
     images: [
-      img("photo-1517336714731-489689fd1ca8"),
-      img("photo-1496181133206-80ce9b88a853"),
-      img("photo-1611186871348-b1ce696e52c9"),
+      `/images/products/lumen-slate-pro-laptop.jpg`,
+      `/images/editorial/tech.jpg`,
     ],
     colors: [
       { name: "Space Grey", hex: "#6E7278" },
@@ -396,9 +383,8 @@ const products: SeedProduct[] = [
     description:
       "A 22-litre commuter pack in recycled ballistic nylon, with a suspended laptop cradle, magnetic quick-access pocket and a luggage pass-through. Designed to disappear on the back.",
     images: [
-      img("photo-1553062407-98eeb64c6a62"),
-      img("photo-1485462537746-965f33f7f6a7"),
-      img("photo-1548036328-c9fa89d128fa"),
+      `/images/products/terra-nomad-backpack.jpg`,
+      `/images/editorial/accessories.jpg`,
     ],
     colors: [
       { name: "Charcoal", hex: "#2B2F36" },
@@ -423,9 +409,8 @@ const products: SeedProduct[] = [
     description:
       "Wide, architectural frames made from bio-acetate with polarised, category-3 lenses. Lightweight enough for all-day wear and bold enough to carry a look.",
     images: [
-      img("photo-1572635196237-14b3f281503f"),
-      img("photo-1511499767150-a48a237f0083"),
-      img("photo-1577803645773-f96470509666"),
+      `/images/products/terra-arc-sunglasses.jpg`,
+      `/images/editorial/accessories.jpg`,
     ],
     colors: [
       { name: "Tortoise", hex: "#6B4A2F" },
@@ -450,9 +435,8 @@ const products: SeedProduct[] = [
     description:
       "An amber-floral built around saffron, Turkish rose and a base of labdanum and vanilla. Long-wearing and intimate, blended in small batches.",
     images: [
-      img("photo-1585386959984-a4155224a1ad"),
-      img("photo-1541643600914-78b084683601"),
-      img("photo-1592945403244-b3fbafd7f539"),
+      `/images/products/atelier-9-saffron-eau-de-parfum.jpg`,
+      `/images/editorial/beauty.jpg`,
     ],
     colors: [{ name: "50 ml", hex: "#C58B3A" }],
     tags: ["perfume", "fragrance", "gift"],
@@ -474,9 +458,8 @@ const products: SeedProduct[] = [
     description:
       "A weightless serum with 10% niacinamide, multi-peptides and hyaluronic acid to smooth texture and support the skin barrier. Fragrance-free and suitable for daily use.",
     images: [
-      img("photo-1571781926291-c477ebfd024b"),
-      img("photo-1556228578-8c89e6adf883"),
-      img("photo-1598440947619-2c35fc9aa908"),
+      `/images/products/atelier-9-glass-skin-serum.jpg`,
+      `/images/editorial/beauty.jpg`,
     ],
     colors: [{ name: "30 ml", hex: "#DCEAF2" }],
     tags: ["skincare", "serum", "clean"],
@@ -498,9 +481,8 @@ const products: SeedProduct[] = [
     description:
       "Ultra-light titanium aviators with a double bridge and blue-light filtering lenses, designed for screen-heavy days and city light.",
     images: [
-      img("photo-1511499767150-a48a237f0083"),
-      img("photo-1572635196237-14b3f281503f"),
-      img("photo-1577803645773-f96470509666"),
+      `/images/products/lumen-etude-aviator.jpg`,
+      `/images/editorial/accessories.jpg`,
     ],
     colors: [
       { name: "Gunmetal", hex: "#4A4E55" },
@@ -525,9 +507,8 @@ const products: SeedProduct[] = [
     description:
       "A two-piece training set in four-way stretch fabric with laser-cut ventilation. The tee has a relaxed athletic cut; the shorts have a secure phone pocket and 7-inch inseam.",
     images: [
-      img("photo-1517836357463-d25dfeac3438"),
-      img("photo-1571019613454-1cb2f99b2d8b"),
-      img("photo-1534438327276-14e5300c3a48"),
+      `/images/products/kinetik-tempo-training-set.jpg`,
+      `/images/editorial/men.jpg`,
     ],
     colors: [
       { name: "Black", hex: "#0B0B0D" },
@@ -553,9 +534,8 @@ const products: SeedProduct[] = [
     description:
       "A bias-cut slip in sandwashed silk that skims the body and catches the light. Adjustable straps and a low back make it equally at home layered or alone.",
     images: [
-      img("photo-1595777457583-95e059d581b8"),
-      img("photo-1566174053879-31528523f8ae"),
-      img("photo-1496747611176-843222e1e57c"),
+      `/images/products/nova-silk-slip-dress.jpg`,
+      `/images/editorial/women.jpg`,
     ],
     colors: [
       { name: "Champagne", hex: "#E6D3B3" },
@@ -583,9 +563,8 @@ const products: SeedProduct[] = [
     description:
       "A structured tote in vegetable-tanned leather with a padded 14-inch laptop sleeve, magnetic closure and interior organisation. Ages beautifully with use.",
     images: [
-      img("photo-1584917865442-de89df76afd3"),
-      img("photo-1590874103328-eac38a683ce7"),
-      img("photo-1584917865442-de89df76afd3"),
+      `/images/products/terra-everyday-tote.jpg`,
+      `/images/editorial/accessories.jpg`,
     ],
     colors: [
       { name: "Tan", hex: "#A9743F" },
@@ -609,9 +588,8 @@ const products: SeedProduct[] = [
     description:
       "Tiny earbuds with big sound: adaptive ANC, a transparency mode that sounds natural, and a pocketable case with wireless charging. Up to 32 hours total playback.",
     images: [
-      img("photo-1590658268037-6bf12165a8df"),
-      img("photo-1606220588913-b3aacb4d2f46"),
-      img("photo-1572569511254-d8f925fe2cbb"),
+      `/images/products/lumen-studio-buds.jpg`,
+      `/images/editorial/tech.jpg`,
     ],
     colors: [
       { name: "White", hex: "#F7F7F7" },
@@ -637,9 +615,8 @@ const products: SeedProduct[] = [
     description:
       "A featherlight cardigan knitted from a mohair-wool blend with a soft halo and a relaxed dropped shoulder. Layer it over slips and tees through the season.",
     images: [
-      img("photo-1434389677669-e08b4cac3105"),
-      img("photo-1485968579580-b6d095142e6e"),
-      img("photo-1509631179647-0177331693ae"),
+      `/images/products/aether-cloud-knit-cardigan.jpg`,
+      `/images/editorial/women.jpg`,
     ],
     colors: [
       { name: "Oat", hex: "#D9CBB6" },

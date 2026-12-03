@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Sora } from "next/font/google";
+import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 
 import { Providers } from "@/components/providers";
 import { siteConfig } from "@/config/site";
@@ -12,8 +12,10 @@ const inter = Inter({
   display: "swap",
 });
 
-const sora = Sora({
-  variable: "--font-sora",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-display",
+  weight: "400",
+  style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -34,10 +36,11 @@ export const metadata: Metadata = {
   applicationName: siteConfig.name,
   keywords: [
     "VELORA",
-    "premium fashion",
-    "tech marketplace",
-    "online shopping",
+    "luxury fashion",
     "designer clothing",
+    "fashion house",
+    "online boutique",
+    "editorial fashion",
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
@@ -62,8 +65,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F8F9FC" },
-    { media: "(prefers-color-scheme: dark)", color: "#10172A" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F3EC" },
+    { media: "(prefers-color-scheme: dark)", color: "#12100E" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -74,7 +77,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${sora.variable} ${jetbrainsMono.variable} h-full`}
+      className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} h-full`}
     >
       <body className="flex min-h-full flex-col">
         <Providers>{children}</Providers>

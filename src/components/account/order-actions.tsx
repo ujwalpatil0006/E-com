@@ -119,10 +119,10 @@ export function OrderActions({
 
       {mode ? (
         <div className="fixed inset-0 z-50 grid place-items-center bg-ink/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-xl border border-border bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-sm border border-border bg-card p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="font-heading text-lg font-semibold text-ink">
+                <h2 className="font-heading text-lg font-normal text-ink">
                   {mode === "cancel" ? "Cancel this order?" : "Start a return"}
                 </h2>
                 <p className="mt-1 text-xs text-muted-foreground">
@@ -150,7 +150,7 @@ export function OrderActions({
                   id="order-action-reason"
                   value={reason}
                   onChange={(event) => setReason(event.target.value)}
-                  className="h-9 w-full rounded-lg border border-border bg-white px-2.5 text-sm text-ink outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="h-9 w-full rounded-sm border border-border bg-card px-2.5 text-sm text-ink outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
                   {reasons.map((option) => (
                     <option key={option} value={option}>

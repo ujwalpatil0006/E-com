@@ -59,7 +59,7 @@ export function LoginForm({ callbackUrl = "/account" }: { callbackUrl?: string }
         <p className="mb-3 font-mono text-[0.7rem] tracking-[0.28em] text-primary uppercase">
           Welcome back
         </p>
-        <h1 className="font-heading text-3xl font-semibold tracking-tight text-ink">
+        <h1 className="font-heading text-3xl font-normal tracking-tight text-ink">
           Sign in to VELORA
         </h1>
         <p className="mt-3 text-sm text-muted-foreground">
@@ -85,7 +85,7 @@ export function LoginForm({ callbackUrl = "/account" }: { callbackUrl?: string }
             onChange={(event) => setEmail(event.target.value)}
             required
             aria-invalid={Boolean(error)}
-            className="h-11 bg-white"
+            className="h-11 bg-card"
           />
         </div>
 
@@ -104,7 +104,7 @@ export function LoginForm({ callbackUrl = "/account" }: { callbackUrl?: string }
               onChange={(event) => setPassword(event.target.value)}
               required
               aria-invalid={Boolean(error)}
-              className="h-11 bg-white pr-11"
+              className="h-11 bg-card pr-11"
             />
             <button
               type="button"
@@ -120,7 +120,7 @@ export function LoginForm({ callbackUrl = "/account" }: { callbackUrl?: string }
         {error ? (
           <p
             role="alert"
-            className="rounded-lg border border-destructive/25 bg-destructive/5 px-3 py-2.5 text-sm text-destructive"
+            className="rounded-sm border border-destructive/25 bg-destructive/5 px-3 py-2.5 text-sm text-destructive"
           >
             {error}
           </p>
@@ -149,7 +149,7 @@ export function LoginForm({ callbackUrl = "/account" }: { callbackUrl?: string }
               type="button"
               onClick={() => fillDemo(account)}
               className={cn(
-                "rounded-lg border border-border bg-white px-3 py-2.5 text-left transition-colors hover:border-primary/40 hover:bg-primary/[0.03]",
+                "rounded-sm border border-border bg-card px-3 py-2.5 text-left transition-colors hover:border-primary/40 hover:bg-primary/[0.03]",
                 email === account.email && "border-primary/50 bg-primary/[0.04]",
               )}
             >

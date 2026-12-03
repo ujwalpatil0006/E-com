@@ -1,5 +1,7 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
+import Link from "next/link"
+import { cloneElement, isValidElement, type ReactElement } from "react"
 import { cn } from "cn"
 
 const buttonVariants = cva(
@@ -43,15 +45,41 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  nativeButton,
+  render,
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+  const classes = cn(buttonVariants({ variant, size, className }))
+
+  // `render={<Link ... />}` is navigation, not a button. Base UI would warn about
+  // non-native button semantics and stamp `role="button"` on the anchor, so
+  // render the link directly with the button styles instead.
+  if (isLinkLike(render)) {
+    const linkProps: Record<string, unknown> = { ...props }
+    // Button-only attributes have no meaning on an anchor.
+    delete linkProps.type
+    delete linkProps.disabled
+
+    return cloneElement(render as ReactElement<Record<string, unknown>>, {
+      ...linkProps,
+      "data-slot": "button",
+      className: cn(classes, (render as ReactElement<{ className?: string }>).props.className),
+    })
+  }
+
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      nativeButton={nativeButton}
+      render={render}
+      className={classes}
       {...props}
     />
   )
+}
+
+function isLinkLike(node: ButtonPrimitive.Props["render"]): boolean {
+  return isValidElement(node) && (node.type === "a" || node.type === Link)
 }
 
 export { Button, buttonVariants }

@@ -84,13 +84,13 @@ export default async function AccountOverviewPage() {
 
   return (
     <div className="space-y-6">
-      <div className="relative overflow-hidden rounded-xl border border-border bg-white p-6 sm:p-7">
+      <div className="relative overflow-hidden rounded-sm border border-border bg-card p-6 sm:p-7">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-[0.62rem] tracking-[0.22em] text-primary uppercase">
               {new Date().toLocaleDateString("en-IN", { weekday: "long" })}
             </p>
-            <h1 className="mt-1.5 font-heading text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+            <h1 className="mt-1.5 font-heading text-2xl font-normal tracking-tight text-ink sm:text-3xl">
               Welcome back, {profile?.name?.split(" ")[0] ?? "there"}.
             </h1>
             <p className="mt-2 max-w-md text-sm text-muted-foreground">
@@ -119,7 +119,7 @@ export default async function AccountOverviewPage() {
             <Link
               key={stat.label}
               href={stat.href}
-              className="group rounded-xl border border-border bg-white p-4 transition-colors hover:border-primary/40"
+              className="group rounded-sm border border-border bg-card p-4 transition-colors hover:border-primary/40"
             >
               <div className="flex items-center justify-between">
                 <span className="grid size-8 place-items-center rounded-md bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary">
@@ -127,7 +127,7 @@ export default async function AccountOverviewPage() {
                 </span>
                 <ArrowUpRight className="size-3.5 text-muted-foreground/50 group-hover:text-primary" />
               </div>
-              <p className="mt-3 font-heading text-2xl font-semibold text-ink">{stat.value}</p>
+              <p className="mt-3 font-heading text-2xl font-normal text-ink">{stat.value}</p>
               <p className="text-xs font-medium text-ink">{stat.label}</p>
               <p className="mt-0.5 text-[0.62rem] text-muted-foreground">{stat.hint}</p>
             </Link>
@@ -136,9 +136,9 @@ export default async function AccountOverviewPage() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
-        <section className="rounded-xl border border-border bg-white">
+        <section className="rounded-sm border border-border bg-card">
           <div className="flex items-center justify-between border-b border-border p-5">
-            <h2 className="font-heading text-base font-semibold text-ink">Recent orders</h2>
+            <h2 className="font-heading text-base font-normal text-ink">Recent orders</h2>
             <Link
               href="/account/orders"
               className="flex items-center gap-1 text-[0.68rem] font-medium text-primary hover:underline"
@@ -159,7 +159,7 @@ export default async function AccountOverviewPage() {
                     {order.items.slice(0, 2).map((item) => (
                       <div
                         key={item.id}
-                        className="relative size-12 overflow-hidden rounded-lg border-2 border-white bg-muted"
+                        className="relative size-12 overflow-hidden rounded-sm border-2 border-white bg-muted"
                       >
                         {item.image ? (
                           <Image
@@ -222,8 +222,8 @@ export default async function AccountOverviewPage() {
             tier={(profile?.loyaltyTier ?? "SILVER") as LoyaltyTier}
           />
 
-          <section className="rounded-xl border border-border bg-white p-5">
-            <h2 className="font-heading text-sm font-semibold text-ink">Quick actions</h2>
+          <section className="rounded-sm border border-border bg-card p-5">
+            <h2 className="font-heading text-sm font-normal text-ink">Quick actions</h2>
             <div className="mt-3 space-y-1">
               {[
                 { href: "/account/addresses", label: "Manage addresses", icon: MapPin },
@@ -256,9 +256,9 @@ export default async function AccountOverviewPage() {
       </div>
 
       {notifications.length ? (
-        <section className="rounded-xl border border-border bg-white">
+        <section className="rounded-sm border border-border bg-card">
           <div className="flex items-center justify-between border-b border-border p-5">
-            <h2 className="font-heading text-base font-semibold text-ink">Latest updates</h2>
+            <h2 className="font-heading text-base font-normal text-ink">Latest updates</h2>
             <Link
               href="/account/notifications"
               className="text-[0.68rem] font-medium text-primary hover:underline"

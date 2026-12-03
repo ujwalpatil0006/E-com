@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Expand } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -16,64 +15,71 @@ export function ProductGallery({
   badge?: string;
 }) {
   const [active, setActive] = useState(0);
-  const current = images[active] ?? images[0];
 
   return (
-    <div className="grid gap-3 sm:grid-cols-[76px_1fr]">
-      <div className="order-2 flex gap-2 overflow-x-auto sm:order-1 sm:flex-col sm:overflow-visible">
+    <div className="grid gap-4">
+      <div className="group relative aspect-[4/5] overflow-hidden bg-muted">
         {images.map((image, index) => (
-          <button
-            key={image.id}
-            type="button"
-            onClick={() => setActive(index)}
-            className={cn(
-              "relative aspect-[4/5] w-16 shrink-0 overflow-hidden rounded-lg border-2 bg-muted transition-colors sm:w-full",
-              index === active ? "border-ink" : "border-transparent hover:border-border",
-            )}
-            aria-label={`View ${name} image ${index + 1}`}
-          >
-            <Image
-              src={image.url}
-              alt={image.alt ?? name}
-              fill
-              sizes="76px"
-              className="object-cover"
-            />
-          </button>
-        ))}
-      </div>
-
-      <div className="group relative order-1 aspect-[4/5] overflow-hidden rounded-2xl bg-muted sm:order-2">
-        {current ? (
           <Image
-            src={current.url}
-            alt={current.alt ?? name}
+            key={image.id}
+            src={image.url}
+            alt={image.alt ?? name}
             fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 46vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
+            priority={index === 0}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className={cn(
+              "object-cover transition-all duration-[1.1s] ease-[cubic-bezier(0.16,1,0.3,1)]",
+              index === active ? "scale-100 opacity-100" : "scale-[1.02] opacity-0",
+              "group-hover:scale-[1.015]",
+            )}
           />
-        ) : null}
+        ))}
+
         {badge ? (
-          <span className="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 text-[0.65rem] font-semibold tracking-[0.1em] text-ink uppercase backdrop-blur">
+          <span className="absolute top-4 left-4 text-[0.58rem] tracking-[0.24em] text-ink uppercase">
             {badge}
           </span>
         ) : null}
-        <span className="absolute right-3 bottom-3 grid size-8 place-items-center rounded-full bg-white/90 text-ink opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
-          <Expand className="size-4" />
-        </span>
-        <div className="absolute bottom-3 left-3 flex gap-1.5 sm:hidden">
+
+        {images.length > 1 ? (
+          <span className="absolute right-4 bottom-4 text-[0.58rem] tracking-[0.2em] text-ivory uppercase">
+            {active + 1} / {images.length}
+          </span>
+        ) : null}
+      </div>
+
+      {images.length > 1 ? (
+        <div className="flex gap-2 overflow-x-auto pb-1 sm:gap-3">
           {images.map((image, index) => (
-            <span
+            <button
               key={image.id}
+              type="button"
+              onClick={() => setActive(index)}
+              aria-label={`View ${name} image ${index + 1}`}
+              aria-current={index === active}
               className={cn(
-                "size-1.5 rounded-full bg-white/50",
-                index === active && "w-4 bg-white",
+                "relative aspect-[4/5] w-16 shrink-0 overflow-hidden bg-muted opacity-60 transition-opacity sm:w-20",
+                index === active ? "opacity-100" : "hover:opacity-90",
               )}
-            />
+            >
+              <Image
+                src={image.url}
+                alt=""
+                fill
+                sizes="80px"
+                className="object-cover"
+              />
+              <span
+                aria-hidden
+                className={cn(
+                  "absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-ink transition-transform duration-500",
+                  index === active && "scale-x-100",
+                )}
+              />
+            </button>
           ))}
         </div>
-      </div>
+      ) : null}
     </div>
   );
 }

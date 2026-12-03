@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -11,6 +10,7 @@ export function SectionHeading({
   linkLabel = "View all",
   className,
   children,
+  size = "md",
 }: {
   eyebrow?: string;
   title: string;
@@ -19,31 +19,47 @@ export function SectionHeading({
   linkLabel?: string;
   className?: string;
   children?: React.ReactNode;
+  size?: "sm" | "md" | "lg";
 }) {
   return (
-    <div className={cn("flex flex-wrap items-end justify-between gap-4", className)}>
+    <div
+      className={cn(
+        "flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between",
+        className,
+      )}
+    >
       <div className="max-w-2xl">
         {eyebrow ? (
-          <p className="mb-2 font-mono text-[0.68rem] font-medium tracking-[0.24em] text-primary uppercase">
+          <p className="eyebrow flex items-center gap-3 text-stone">
+            <span aria-hidden className="h-px w-8 bg-ink/25" />
             {eyebrow}
           </p>
         ) : null}
-        <h2 className="font-heading text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+        <h2
+          className={cn(
+            "mt-4",
+            size === "lg"
+              ? "display-lg"
+              : size === "sm"
+                ? "font-heading text-[1.6rem] leading-tight sm:text-[2rem]"
+                : "display-md",
+          )}
+        >
           {title}
         </h2>
         {description ? (
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-stone">{description}</p>
         ) : null}
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex shrink-0 items-center gap-6">
         {children}
         {href ? (
           <Link
             href={href}
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-primary"
+            className="link-underline inline-flex items-center gap-2 text-[0.66rem] tracking-[0.22em] uppercase"
           >
             {linkLabel}
-            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <span aria-hidden>→</span>
           </Link>
         ) : null}
       </div>

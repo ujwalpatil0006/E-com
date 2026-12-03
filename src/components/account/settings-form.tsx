@@ -103,7 +103,7 @@ export function SettingsForm({
         <p className="font-mono text-[0.62rem] tracking-[0.22em] text-primary uppercase">
           Preferences
         </p>
-        <h1 className="mt-1.5 font-heading text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+        <h1 className="mt-1.5 font-heading text-2xl font-normal tracking-tight text-ink sm:text-3xl">
           Settings
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -111,7 +111,7 @@ export function SettingsForm({
         </p>
       </div>
 
-      <section className="rounded-xl border border-border bg-white p-5">
+      <section className="rounded-sm border border-border bg-card p-5">
         <div className="flex items-center gap-1.5 text-[0.62rem] font-medium tracking-[0.14em] text-muted-foreground uppercase">
           <UserRound className="size-3.5" /> Profile
         </div>
@@ -178,7 +178,7 @@ export function SettingsForm({
         </Button>
       </section>
 
-      <section className="rounded-xl border border-border bg-white p-5">
+      <section className="rounded-sm border border-border bg-card p-5">
         <div className="flex items-center gap-1.5 text-[0.62rem] font-medium tracking-[0.14em] text-muted-foreground uppercase">
           <Lock className="size-3.5" /> Password
         </div>

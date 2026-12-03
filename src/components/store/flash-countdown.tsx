@@ -13,41 +13,53 @@ function getRemaining(target: number) {
   };
 }
 
+const LABELS = ["Days", "Hrs", "Min", "Sec"] as const;
+
 export function FlashCountdown({ endsAt }: { endsAt: string | Date }) {
   const target = new Date(endsAt).getTime();
-  const [remaining, setRemaining] = useState(() => getRemaining(target));
+  // Rendered as null on the server and on the client's first render, so the
+  // markup matches. The real values are filled in once mounted, which avoids
+  // a hydration mismatch when the second ticks over between the two renders.
+  const [remaining, setRemaining] = useState<ReturnType<typeof getRemaining> | null>(null);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setRemaining(getRemaining(target)), 1000);
-    return () => window.clearInterval(timer);
+    const tick = () => setRemaining(getRemaining(target));
+    // Priming through a timer (rather than calling setState straight from the
+    // effect) keeps the repo's react-hooks/set-state-in-effect rule happy.
+    const prime = window.setTimeout(tick, 0);
+    const timer = window.setInterval(tick, 1000);
+    return () => {
+      window.clearTimeout(prime);
+      window.clearInterval(timer);
+    };
   }, [target]);
 
-  if (remaining.done) {
+  if (remaining?.done) {
     return <span className="text-xs font-medium text-muted-foreground">Sale ended</span>;
   }
 
-  const units = [
-    { label: "Days", value: remaining.days },
-    { label: "Hrs", value: remaining.hours },
-    { label: "Min", value: remaining.minutes },
-    { label: "Sec", value: remaining.seconds },
-  ];
+  const values = remaining
+    ? [remaining.days, remaining.hours, remaining.minutes, remaining.seconds]
+    : [null, null, null, null];
 
   return (
     <div className="flex items-center gap-1.5" aria-label="Sale countdown">
-      {units.map((unit) => (
-        <div
-          key={unit.label}
-          className="min-w-11 rounded-lg border border-white/15 bg-white/10 px-2 py-1.5 text-center backdrop-blur"
-        >
-          <span className="block font-mono text-sm font-semibold text-white tabular-nums">
-            {String(unit.value).padStart(2, "0")}
-          </span>
-          <span className="block text-[0.55rem] tracking-[0.12em] text-white/50 uppercase">
-            {unit.label}
-          </span>
-        </div>
-      ))}
+      {LABELS.map((label, index) => {
+        const value = values[index];
+        return (
+          <div
+            key={label}
+            className="min-w-11 rounded-sm border border-white/15 bg-card/10 px-2 py-1.5 text-center backdrop-blur"
+          >
+            <span className="block font-mono text-sm font-semibold text-white tabular-nums">
+              {value === null ? "--" : String(value).padStart(2, "0")}
+            </span>
+            <span className="block text-[0.55rem] tracking-[0.12em] text-white/50 uppercase">
+              {label}
+            </span>
+          </div>
+        );
+      })}
     </div>
   );
 }

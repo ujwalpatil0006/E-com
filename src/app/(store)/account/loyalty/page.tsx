@@ -40,7 +40,7 @@ export default async function LoyaltyPage() {
         <p className="font-mono text-[0.62rem] tracking-[0.22em] text-primary uppercase">
           VELORA Circle
         </p>
-        <h1 className="mt-1.5 font-heading text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+        <h1 className="mt-1.5 font-heading text-2xl font-normal tracking-tight text-ink sm:text-3xl">
           Loyalty & rewards
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
@@ -50,11 +50,11 @@ export default async function LoyaltyPage() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <LoyaltyProgress points={profile?.loyaltyPoints ?? 0} tier={tier} />
-        <div className="rounded-xl border border-border bg-white p-5">
+        <div className="rounded-sm border border-border bg-card p-5">
           <div className="flex items-center gap-1.5 text-[0.62rem] font-medium tracking-[0.14em] text-muted-foreground uppercase">
             <Star className="size-3.5 text-primary" /> Your tier
           </div>
-          <p className="mt-2 font-heading text-2xl font-semibold text-ink">
+          <p className="mt-2 font-heading text-2xl font-normal text-ink">
             {loyaltyTiers[tier].label}
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
@@ -76,12 +76,12 @@ export default async function LoyaltyPage() {
             <div
               key={entry.tier}
               className={cn(
-                "rounded-xl border bg-white p-4",
+                "rounded-sm border bg-card p-4",
                 active ? "border-primary/40" : "border-border",
               )}
             >
               <div className="flex items-center justify-between">
-                <h2 className="font-heading text-sm font-semibold text-ink">
+                <h2 className="font-heading text-sm font-normal text-ink">
                   {entry.tier}
                 </h2>
                 {active ? (
@@ -103,9 +103,9 @@ export default async function LoyaltyPage() {
         })}
       </div>
 
-      <section className="rounded-xl border border-border bg-white">
+      <section className="rounded-sm border border-border bg-card">
         <div className="flex items-center justify-between border-b border-border p-4">
-          <h2 className="font-heading text-base font-semibold text-ink">Points activity</h2>
+          <h2 className="font-heading text-base font-normal text-ink">Points activity</h2>
           <Button
             variant="outline"
             className="h-8 gap-1.5 px-3 text-xs"

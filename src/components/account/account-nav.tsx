@@ -44,7 +44,7 @@ export function AccountNav({ unreadCount }: { unreadCount: number }) {
             key={link.href}
             href={link.href}
             className={cn(
-              "flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors",
+              "flex shrink-0 items-center gap-2 rounded-sm px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors",
               active
                 ? "bg-primary/10 text-primary"
                 : "text-muted-foreground hover:bg-muted hover:text-ink",
@@ -62,7 +62,7 @@ export function AccountNav({ unreadCount }: { unreadCount: number }) {
       })}
       <Link
         href="/shop"
-        className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground whitespace-nowrap transition-colors hover:bg-muted hover:text-ink lg:hidden"
+        className="flex shrink-0 items-center gap-2 rounded-sm px-3 py-2 text-xs font-medium text-muted-foreground whitespace-nowrap transition-colors hover:bg-muted hover:text-ink lg:hidden"
       >
         <Store className="size-4" />
         Store

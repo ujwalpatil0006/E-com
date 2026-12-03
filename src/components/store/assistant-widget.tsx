@@ -113,7 +113,7 @@ export function AssistantWidget() {
         ) : (
           <span className="relative">
             <Sparkles className="size-5" />
-            <span className="absolute -top-1 -right-1 size-2 rounded-full bg-gradient-to-br from-primary to-cyan-400" />
+            <span className="absolute -top-1 -right-1 size-2 rounded-full bg-gradient-to-br from-clay to-clay" />
           </span>
         )}
       </button>
@@ -121,7 +121,7 @@ export function AssistantWidget() {
       {open ? (
         <section
           aria-label="VELORA concierge"
-          className="fixed inset-x-3 bottom-20 z-50 flex max-h-[min(620px,calc(100svh-7rem))] flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-[0_30px_80px_-30px_rgba(20,10,50,0.45)] sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-[380px]"
+          className="fixed inset-x-3 bottom-20 z-50 flex max-h-[min(620px,calc(100svh-7rem))] flex-col overflow-hidden rounded-sm border border-border bg-card shadow-[0_30px_80px_-30px_rgba(20,10,50,0.45)] sm:inset-x-auto sm:right-6 sm:bottom-24 sm:w-[380px]"
         >
           <header className="relative overflow-hidden bg-ink px-4 py-3.5 text-white">
             <div
@@ -129,7 +129,7 @@ export function AssistantWidget() {
               className="absolute -top-16 -right-10 size-40 rounded-full bg-gradient-to-br from-primary/50 to-cyan-400/30 blur-2xl"
             />
             <div className="relative flex items-center gap-2.5">
-              <span className="grid size-8 place-items-center rounded-full bg-white/10">
+              <span className="grid size-8 place-items-center rounded-full bg-card/10">
                 <Sparkles className="size-4 text-cyan-200" />
               </span>
               <div>
@@ -147,7 +147,7 @@ export function AssistantWidget() {
               <div key={message.id} className="space-y-2">
                 <div
                   className={cn(
-                    "max-w-[85%] rounded-2xl px-3 py-2 text-xs leading-relaxed",
+                    "max-w-[85%] rounded-sm px-3 py-2 text-xs leading-relaxed",
                     message.role === "user"
                       ? "ml-auto rounded-br-sm bg-ink text-white"
                       : "rounded-bl-sm bg-muted text-ink",
@@ -162,9 +162,9 @@ export function AssistantWidget() {
                       <Link
                         key={product.slug}
                         href={`/product/${product.slug}`}
-                        className="flex items-center gap-2.5 rounded-xl border border-border p-1.5 transition-colors hover:border-primary/40 hover:bg-primary/[0.03]"
+                        className="flex items-center gap-2.5 rounded-sm border border-border p-1.5 transition-colors hover:border-primary/40 hover:bg-primary/[0.03]"
                       >
-                        <div className="relative size-11 shrink-0 overflow-hidden rounded-lg bg-muted">
+                        <div className="relative size-11 shrink-0 overflow-hidden rounded-sm bg-muted">
                           {product.image ? (
                             <Image
                               src={product.image}
@@ -216,14 +216,14 @@ export function AssistantWidget() {
             ))}
 
             {loading ? (
-              <div className="flex max-w-[85%] items-center gap-1.5 rounded-2xl rounded-bl-sm bg-muted px-3 py-2 text-xs text-muted-foreground">
+              <div className="flex max-w-[85%] items-center gap-1.5 rounded-sm rounded-bl-sm bg-muted px-3 py-2 text-xs text-muted-foreground">
                 <Loader2 className="size-3 animate-spin" />
                 Aria is curating…
               </div>
             ) : null}
 
             {error ? (
-              <p className="rounded-lg border border-destructive/20 bg-destructive/5 px-2.5 py-2 text-[0.65rem] text-destructive">
+              <p className="rounded-sm border border-destructive/20 bg-destructive/5 px-2.5 py-2 text-[0.65rem] text-destructive">
                 {error}
               </p>
             ) : null}

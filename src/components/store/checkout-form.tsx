@@ -229,8 +229,8 @@ export function CheckoutForm({
       <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10">
         <div className="h-8 w-48 animate-pulse rounded bg-muted" />
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_400px]">
-          <div className="h-[420px] animate-pulse rounded-xl bg-muted" />
-          <div className="h-80 animate-pulse rounded-xl bg-muted" />
+          <div className="h-[420px] animate-pulse rounded-sm bg-muted" />
+          <div className="h-80 animate-pulse rounded-sm bg-muted" />
         </div>
       </div>
     );
@@ -242,7 +242,7 @@ export function CheckoutForm({
         <span className="grid size-16 place-items-center rounded-full bg-muted">
           <ShoppingBag className="size-7 text-muted-foreground" />
         </span>
-        <h1 className="mt-5 font-heading text-2xl font-semibold text-ink">Your bag is empty</h1>
+        <h1 className="mt-5 font-heading text-2xl font-normal text-ink">Your bag is empty</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Add a few pieces before heading to checkout.
         </p>
@@ -497,30 +497,26 @@ export function CheckoutForm({
   const canPay = Boolean(preview) && !previewLoading && !previewError && !submitting;
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="container-page py-10 lg:py-14">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 pb-8">
         <div>
-          <p className="font-mono text-[0.65rem] tracking-[0.22em] text-primary uppercase">
-            Secure checkout
-          </p>
-          <h1 className="mt-2 font-heading text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Almost yours.
-          </h1>
+          <p className="eyebrow text-stone">Secure checkout</p>
+          <h1 className="display-md mt-3">Almost yours.</h1>
         </div>
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Lock className="size-3.5" />
+        <div className="flex items-center gap-2 text-[0.62rem] tracking-[0.18em] text-stone uppercase">
+          <Lock className="size-3.5 stroke-[1.4]" />
           Encrypted &amp; secure
         </div>
       </div>
 
-      <ol className="mt-6 flex items-center gap-3 text-xs">
+      <ol className="mt-8 flex items-center gap-3 text-[0.62rem] tracking-[0.16em] uppercase">
         <li className="flex items-center gap-1.5">
           <span
             className={cn(
-              "grid size-6 place-items-center rounded-full border text-[0.65rem] font-semibold",
+              "grid size-6 place-items-center border text-[0.6rem]",
               step === 1
-                ? "border-primary bg-primary text-white"
-                : "border-emerald-500/40 bg-emerald-500/10 text-emerald-600",
+                ? "border-ink bg-ink text-ivory"
+                : "border-ink/30 bg-transparent text-stone",
             )}
           >
             {step === 1 ? "1" : <Check className="size-3" />}
@@ -533,10 +529,8 @@ export function CheckoutForm({
         <li className="flex items-center gap-1.5">
           <span
             className={cn(
-              "grid size-6 place-items-center rounded-full border text-[0.65rem] font-semibold",
-              step === 2
-                ? "border-primary bg-primary text-white"
-                : "border-border text-muted-foreground",
+              "grid size-6 place-items-center border text-[0.6rem]",
+              step === 2 ? "border-ink bg-ink text-ivory" : "border-ink/30 text-stone",
             )}
           >
             2
@@ -550,10 +544,10 @@ export function CheckoutForm({
       <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_380px]">
         <div className="space-y-6">
           {step === 1 ? (
-            <section className="rounded-xl border border-border bg-white p-5 sm:p-6">
+            <section className="rounded-sm border border-border bg-card p-5 sm:p-6">
               <div className="flex items-center gap-2">
                 <MapPin className="size-4 text-primary" />
-                <h2 className="font-heading text-lg font-semibold text-ink">Delivery address</h2>
+                <h2 className="font-heading text-lg font-normal text-ink">Delivery address</h2>
               </div>
               <p className="mt-1 text-xs text-muted-foreground">
                 Where should we send your order?
@@ -572,7 +566,7 @@ export function CheckoutForm({
                           setFormError(null);
                         }}
                         className={cn(
-                          "relative rounded-lg border p-4 text-left transition-colors",
+                          "relative rounded-sm border p-4 text-left transition-colors",
                           active
                             ? "border-primary bg-primary/[0.04]"
                             : "border-border hover:border-primary/40",
@@ -606,7 +600,7 @@ export function CheckoutForm({
                     type="button"
                     onClick={() => setSelectedAddressId("new")}
                     className={cn(
-                      "rounded-lg border border-dashed p-4 text-left transition-colors",
+                      "rounded-sm border border-dashed p-4 text-left transition-colors",
                       selectedAddressId === "new"
                         ? "border-primary bg-primary/[0.04]"
                         : "border-border hover:border-primary/40",
@@ -711,11 +705,11 @@ export function CheckoutForm({
             </section>
           ) : (
             <>
-              <section className="rounded-xl border border-border bg-white p-5 sm:p-6">
+              <section className="rounded-sm border border-border bg-card p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
                     <Truck className="size-4 text-primary" />
-                    <h2 className="font-heading text-lg font-semibold text-ink">Shipping to</h2>
+                    <h2 className="font-heading text-lg font-normal text-ink">Shipping to</h2>
                   </div>
                   <button
                     type="button"
@@ -751,10 +745,10 @@ export function CheckoutForm({
                 )}
               </section>
 
-              <section className="rounded-xl border border-border bg-white p-5 sm:p-6">
+              <section className="rounded-sm border border-border bg-card p-5 sm:p-6">
                 <div className="flex items-center gap-2">
                   <CreditCard className="size-4 text-primary" />
-                  <h2 className="font-heading text-lg font-semibold text-ink">Payment</h2>
+                  <h2 className="font-heading text-lg font-normal text-ink">Payment</h2>
                 </div>
                 <p className="mt-1 text-xs text-muted-foreground">
                   All transactions are encrypted. We never store card details.
@@ -819,9 +813,9 @@ export function CheckoutForm({
         </div>
 
         <aside className="lg:sticky lg:top-32 lg:self-start">
-          <div className="rounded-xl border border-border bg-white">
+          <div className="rounded-sm border border-border bg-card">
             <div className="flex items-center justify-between border-b border-border p-5">
-              <h2 className="font-heading text-base font-semibold text-ink">Order summary</h2>
+              <h2 className="font-heading text-base font-normal text-ink">Order summary</h2>
               <span className="text-xs text-muted-foreground">
                 {items.reduce((sum, item) => sum + item.quantity, 0)} items
               </span>
@@ -966,7 +960,7 @@ export function CheckoutForm({
               />
               <div className="flex items-center justify-between border-t border-border pt-2.5">
                 <span className="font-medium text-ink">Total</span>
-                <span className="font-heading text-lg font-semibold text-ink">
+                <span className="font-heading text-lg font-normal text-ink">
                   {preview ? formatCurrency(preview.total) : "—"}
                 </span>
               </div>
@@ -997,7 +991,7 @@ export function CheckoutForm({
 
       {mockPayment ? (
         <div className="fixed inset-0 z-50 grid place-items-center bg-ink/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-sm rounded-xl border border-border bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-sm rounded-sm border border-border bg-card p-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <span className="rounded-full bg-amber-500/10 px-2 py-1 text-[0.6rem] font-semibold tracking-wide text-amber-700 uppercase">
                 Test mode
@@ -1011,14 +1005,14 @@ export function CheckoutForm({
                 <X className="size-4" />
               </button>
             </div>
-            <h2 className="mt-4 font-heading text-xl font-semibold text-ink">Complete payment</h2>
+            <h2 className="mt-4 font-heading text-xl font-normal text-ink">Complete payment</h2>
             <p className="mt-1 text-xs text-muted-foreground">
               No real money is charged. This simulates a verified Razorpay payment.
             </p>
-            <div className="mt-4 rounded-lg border border-border bg-muted/40 p-4">
+            <div className="mt-4 rounded-sm border border-border bg-muted/40 p-4">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">Amount</span>
-                <span className="font-heading text-lg font-semibold text-ink">
+                <span className="font-heading text-lg font-normal text-ink">
                   {formatCurrency(mockPayment.amount)}
                 </span>
               </div>
@@ -1103,7 +1097,7 @@ function PaymentOption({
       type="button"
       onClick={onSelect}
       className={cn(
-        "flex w-full items-start gap-3 rounded-lg border p-3.5 text-left transition-colors",
+        "flex w-full items-start gap-3 rounded-sm border p-3.5 text-left transition-colors",
         active
           ? "border-primary bg-primary/[0.04]"
           : "border-border hover:border-primary/40",
@@ -1134,7 +1128,7 @@ function PaymentOption({
           {badges.map((badge) => (
             <span
               key={badge}
-              className="rounded border border-border bg-white px-1.5 py-0.5 text-[0.55rem] font-semibold text-muted-foreground"
+              className="rounded border border-border bg-card px-1.5 py-0.5 text-[0.55rem] font-semibold text-muted-foreground"
             >
               {badge}
             </span>

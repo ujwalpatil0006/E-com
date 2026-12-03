@@ -80,7 +80,7 @@ export function RegisterForm({ callbackUrl = "/account" }: { callbackUrl?: strin
         <p className="mb-3 font-mono text-[0.7rem] tracking-[0.28em] text-primary uppercase">
           Join the studio
         </p>
-        <h1 className="font-heading text-3xl font-semibold tracking-tight text-ink">
+        <h1 className="font-heading text-3xl font-normal tracking-tight text-ink">
           Create your account
         </h1>
         <p className="mt-3 text-sm text-muted-foreground">
@@ -105,7 +105,7 @@ export function RegisterForm({ callbackUrl = "/account" }: { callbackUrl?: strin
             onChange={(event) => update("name", event.target.value)}
             minLength={2}
             required
-            className="h-11 bg-white"
+            className="h-11 bg-card"
           />
         </div>
 
@@ -119,7 +119,7 @@ export function RegisterForm({ callbackUrl = "/account" }: { callbackUrl?: strin
             value={values.email}
             onChange={(event) => update("email", event.target.value)}
             required
-            className="h-11 bg-white"
+            className="h-11 bg-card"
           />
         </div>
 
@@ -136,7 +136,7 @@ export function RegisterForm({ callbackUrl = "/account" }: { callbackUrl?: strin
                 onChange={(event) => update("password", event.target.value)}
                 minLength={8}
                 required
-                className="h-11 bg-white pr-10"
+                className="h-11 bg-card pr-10"
               />
               <button
                 type="button"
@@ -159,7 +159,7 @@ export function RegisterForm({ callbackUrl = "/account" }: { callbackUrl?: strin
               onChange={(event) => update("confirmPassword", event.target.value)}
               minLength={8}
               required
-              className="h-11 bg-white"
+              className="h-11 bg-card"
             />
           </div>
         </div>
@@ -171,7 +171,7 @@ export function RegisterForm({ callbackUrl = "/account" }: { callbackUrl?: strin
         {error ? (
           <p
             role="alert"
-            className="rounded-lg border border-destructive/25 bg-destructive/5 px-3 py-2.5 text-sm text-destructive"
+            className="rounded-sm border border-destructive/25 bg-destructive/5 px-3 py-2.5 text-sm text-destructive"
           >
             {error}
           </p>

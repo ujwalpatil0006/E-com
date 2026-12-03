@@ -63,7 +63,7 @@ export function CompareView() {
     return (
       <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10">
         <div className="h-8 w-40 animate-pulse rounded bg-muted" />
-        <div className="mt-8 h-80 animate-pulse rounded-xl bg-muted" />
+        <div className="mt-8 h-80 animate-pulse rounded-sm bg-muted" />
       </div>
     );
   }
@@ -82,7 +82,7 @@ export function CompareView() {
           <p className="font-mono text-[0.65rem] tracking-[0.24em] text-primary uppercase">
             Side by side
           </p>
-          <h1 className="mt-2 font-heading text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          <h1 className="mt-2 font-heading text-3xl font-normal tracking-tight text-ink sm:text-4xl">
             Compare
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -115,11 +115,11 @@ export function CompareView() {
       </div>
 
       {!items.length ? (
-        <div className="mt-10 flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-white px-6 py-20 text-center">
+        <div className="mt-10 flex flex-col items-center justify-center rounded-sm border border-dashed border-border bg-card px-6 py-20 text-center">
           <span className="grid size-16 place-items-center rounded-full bg-muted">
             <Scale className="size-7 text-muted-foreground" />
           </span>
-          <h2 className="mt-5 font-heading text-xl font-semibold text-ink">
+          <h2 className="mt-5 font-heading text-xl font-normal text-ink">
             Nothing to compare yet
           </h2>
           <p className="mt-2 max-w-sm text-sm text-muted-foreground">
@@ -137,13 +137,13 @@ export function CompareView() {
           />
         </div>
       ) : error ? (
-        <p className="mt-8 rounded-xl border border-destructive/20 bg-destructive/5 p-6 text-sm text-destructive">
+        <p className="mt-8 rounded-sm border border-destructive/20 bg-destructive/5 p-6 text-sm text-destructive">
           Could not load the comparison. Please refresh and try again.
         </p>
       ) : !visible.length ? (
-        <div className="mt-8 h-80 animate-pulse rounded-xl bg-muted" />
+        <div className="mt-8 h-80 animate-pulse rounded-sm bg-muted" />
       ) : (
-        <div className="mt-8 overflow-x-auto rounded-xl border border-border bg-white">
+        <div className="mt-8 overflow-x-auto rounded-sm border border-border bg-card">
           <table className="w-full min-w-[760px] border-collapse text-sm">
             <thead>
               <tr>
@@ -164,13 +164,13 @@ export function CompareView() {
                             current.filter((entry) => entry.id !== product.id),
                           );
                         }}
-                        className="absolute top-0 right-0 z-10 grid size-7 place-items-center rounded-full bg-white/90 text-muted-foreground shadow-sm hover:text-destructive"
+                        className="absolute top-0 right-0 z-10 grid size-7 place-items-center rounded-full bg-card/90 text-muted-foreground shadow-sm hover:text-destructive"
                         aria-label={`Remove ${product.name}`}
                       >
                         <Trash2 className="size-3.5" />
                       </button>
                       <Link href={`/product/${product.slug}`} className="block">
-                        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-muted">
+                        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-muted">
                           <Image
                             src={product.image}
                             alt={product.name}

@@ -50,7 +50,7 @@ export default async function CheckoutSuccessPage({
         <p className="mt-5 font-mono text-[0.65rem] tracking-[0.24em] text-primary uppercase">
           Order {order.orderNumber}
         </p>
-        <h1 className="mt-2 font-heading text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        <h1 className="mt-2 font-heading text-3xl font-normal tracking-tight text-ink sm:text-4xl">
           {paid || cod ? "You're all set." : "Waiting for payment."}
         </h1>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
@@ -61,14 +61,14 @@ export default async function CheckoutSuccessPage({
       </div>
 
       <div className="mt-8 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-border bg-white p-4">
+        <div className="rounded-sm border border-border bg-card p-4">
           <div className="flex items-center gap-1.5 text-[0.62rem] font-medium tracking-[0.14em] text-muted-foreground uppercase">
             <Package className="size-3.5" /> Order
           </div>
           <p className="mt-1.5 text-sm font-medium text-ink">{order.orderNumber}</p>
           <p className="text-xs text-muted-foreground">{formatDate(order.createdAt)}</p>
         </div>
-        <div className="rounded-xl border border-border bg-white p-4">
+        <div className="rounded-sm border border-border bg-card p-4">
           <div className="flex items-center gap-1.5 text-[0.62rem] font-medium tracking-[0.14em] text-muted-foreground uppercase">
             <CreditCard className="size-3.5" /> Payment
           </div>
@@ -79,7 +79,7 @@ export default async function CheckoutSuccessPage({
             {paid ? order.payments[0]?.method ?? "Online" : cod ? "Pay at your door" : "Action needed"}
           </p>
         </div>
-        <div className="rounded-xl border border-border bg-white p-4">
+        <div className="rounded-sm border border-border bg-card p-4">
           <div className="flex items-center gap-1.5 text-[0.62rem] font-medium tracking-[0.14em] text-muted-foreground uppercase">
             <Clock3 className="size-3.5" /> Arrives by
           </div>
@@ -88,9 +88,9 @@ export default async function CheckoutSuccessPage({
         </div>
       </div>
 
-      <div className="mt-6 overflow-hidden rounded-xl border border-border bg-white">
+      <div className="mt-6 overflow-hidden rounded-sm border border-border bg-card">
         <div className="flex items-center justify-between border-b border-border p-4">
-          <h2 className="font-heading text-base font-semibold text-ink">
+          <h2 className="font-heading text-base font-normal text-ink">
             {itemCount} {itemCount === 1 ? "piece" : "pieces"}
           </h2>
           <span className="rounded-full bg-muted px-2 py-0.5 text-[0.6rem] font-medium text-muted-foreground">
@@ -100,7 +100,7 @@ export default async function CheckoutSuccessPage({
         <div className="divide-y divide-border">
           {order.items.map((item) => (
             <div key={item.id} className="flex items-center gap-3 p-4">
-              <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-muted">
+              <div className="relative size-16 shrink-0 overflow-hidden rounded-sm bg-muted">
                 {item.image ? (
                   <Image
                     src={item.image}
@@ -149,7 +149,7 @@ export default async function CheckoutSuccessPage({
           </div>
           <div className="flex justify-between border-t border-border pt-2">
             <span className="font-medium text-ink">Total</span>
-            <span className="font-heading text-lg font-semibold text-ink">
+            <span className="font-heading text-lg font-normal text-ink">
               {formatCurrency(order.total)}
             </span>
           </div>
@@ -157,7 +157,7 @@ export default async function CheckoutSuccessPage({
       </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-xl border border-border bg-white p-4">
+        <div className="rounded-sm border border-border bg-card p-4">
           <div className="flex items-center gap-1.5 text-[0.62rem] font-medium tracking-[0.14em] text-muted-foreground uppercase">
             <MapPin className="size-3.5" /> Delivering to
           </div>
@@ -176,7 +176,7 @@ export default async function CheckoutSuccessPage({
             <p className="mt-2 text-xs text-muted-foreground">Address unavailable</p>
           )}
         </div>
-        <div className="rounded-xl border border-border bg-white p-4">
+        <div className="rounded-sm border border-border bg-card p-4">
           <div className="flex items-center gap-1.5 text-[0.62rem] font-medium tracking-[0.14em] text-muted-foreground uppercase">
             <Sparkles className="size-3.5" /> What happens next
           </div>

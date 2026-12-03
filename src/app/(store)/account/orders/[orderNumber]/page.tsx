@@ -84,7 +84,7 @@ export default async function OrderDetailPage({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-heading text-2xl font-semibold tracking-tight text-ink">
+            <h1 className="font-heading text-2xl font-normal tracking-tight text-ink">
               {order.orderNumber}
             </h1>
             <OrderStatusBadge status={order.status} />
@@ -106,7 +106,7 @@ export default async function OrderDetailPage({
       </div>
 
       {order.paymentStatus === "PENDING" && order.paymentMethod !== "COD" ? (
-        <div className="flex items-start gap-2 rounded-lg border border-amber-500/25 bg-amber-500/5 p-4 text-sm text-amber-800">
+        <div className="flex items-start gap-2 rounded-sm border border-amber-500/25 bg-amber-500/5 p-4 text-sm text-amber-800">
           <Clock3 className="mt-0.5 size-4 shrink-0" />
           <div>
             <p className="font-medium">Payment is still pending</p>
@@ -119,7 +119,7 @@ export default async function OrderDetailPage({
       ) : null}
 
       {order.status === "CANCELLED" ? (
-        <div className="rounded-lg border border-border bg-muted/30 p-4 text-sm text-muted-foreground">
+        <div className="rounded-sm border border-border bg-muted/30 p-4 text-sm text-muted-foreground">
           This order was cancelled.{" "}
           {order.paymentStatus === "REFUNDED"
             ? "Your refund has been initiated to the original payment method."
@@ -128,14 +128,14 @@ export default async function OrderDetailPage({
       ) : null}
 
       {activeReturn ? (
-        <div className="flex items-start gap-2 rounded-lg border border-primary/20 bg-primary/[0.03] p-4 text-sm text-primary">
+        <div className="flex items-start gap-2 rounded-sm border border-primary/20 bg-primary/[0.03] p-4 text-sm text-primary">
           <Package className="mt-0.5 size-4 shrink-0" />
           <p>A return request is in progress for this order. We&apos;ll update you by email.</p>
         </div>
       ) : null}
 
       {showProgress ? (
-        <section className="rounded-xl border border-border bg-white p-5">
+        <section className="rounded-sm border border-border bg-card p-5">
           <div className="flex items-center justify-between text-[0.62rem] font-medium tracking-[0.1em] text-muted-foreground uppercase">
             <span>Fulfilment</span>
             <span>{orderStatusLabels[order.status]}</span>
@@ -167,7 +167,7 @@ export default async function OrderDetailPage({
                         "relative z-10 mx-auto grid size-6 place-items-center rounded-full border text-[0.55rem] font-semibold",
                         done
                           ? "border-primary bg-primary text-white"
-                          : "border-border bg-white text-muted-foreground",
+                          : "border-border bg-card text-muted-foreground",
                       )}
                     >
                       {index < currentStep ? <Check className="size-3" /> : index + 1}
@@ -199,14 +199,14 @@ export default async function OrderDetailPage({
         </section>
       ) : null}
 
-      <section className="overflow-hidden rounded-xl border border-border bg-white">
-        <h2 className="border-b border-border p-4 font-heading text-base font-semibold text-ink">
+      <section className="overflow-hidden rounded-sm border border-border bg-card">
+        <h2 className="border-b border-border p-4 font-heading text-base font-normal text-ink">
           Items
         </h2>
         <div className="divide-y divide-border">
           {order.items.map((item) => (
             <div key={item.id} className="flex gap-3 p-4">
-              <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-muted">
+              <div className="relative size-16 shrink-0 overflow-hidden rounded-sm bg-muted">
                 {item.image ? (
                   <Image
                     src={item.image}
@@ -238,7 +238,7 @@ export default async function OrderDetailPage({
       </section>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className="rounded-xl border border-border bg-white p-5">
+        <section className="rounded-sm border border-border bg-card p-5">
           <div className="flex items-center gap-1.5 text-[0.62rem] font-medium tracking-[0.14em] text-muted-foreground uppercase">
             <MapPin className="size-3.5" /> Delivery address
           </div>
@@ -258,7 +258,7 @@ export default async function OrderDetailPage({
           )}
         </section>
 
-        <section className="rounded-xl border border-border bg-white p-5">
+        <section className="rounded-sm border border-border bg-card p-5">
           <div className="flex items-center gap-1.5 text-[0.62rem] font-medium tracking-[0.14em] text-muted-foreground uppercase">
             <CreditCard className="size-3.5" /> Payment
           </div>
@@ -298,8 +298,8 @@ export default async function OrderDetailPage({
         </section>
       </div>
 
-      <section className="rounded-xl border border-border bg-white p-5">
-        <h2 className="font-heading text-sm font-semibold text-ink">Order history</h2>
+      <section className="rounded-sm border border-border bg-card p-5">
+        <h2 className="font-heading text-sm font-normal text-ink">Order history</h2>
         <ol className="mt-3 space-y-3">
           {order.events.map((event) => (
             <li key={event.id} className="flex gap-3">
@@ -318,7 +318,7 @@ export default async function OrderDetailPage({
         </ol>
       </section>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-muted/20 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-border bg-muted/20 p-4">
         <p className="text-xs text-muted-foreground">
           Questions about this order? We usually reply within a few hours.
         </p>

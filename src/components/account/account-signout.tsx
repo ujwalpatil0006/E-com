@@ -8,7 +8,7 @@ export function AccountSignOut() {
     <button
       type="button"
       onClick={() => signOut({ callbackUrl: "/" })}
-      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+      className="flex w-full items-center gap-2 rounded-sm px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
     >
       <LogOut className="size-4" />
       Sign out

@@ -140,7 +140,7 @@ export function SearchDialog({
                     <Link
                       href={`/product/${product.slug}`}
                       onClick={() => onOpenChange(false)}
-                      className="flex items-center gap-3 rounded-lg px-2 py-2.5 transition-colors hover:bg-muted"
+                      className="flex items-center gap-3 rounded-sm px-2 py-2.5 transition-colors hover:bg-muted"
                     >
                       <span className="relative size-12 shrink-0 overflow-hidden rounded-md bg-muted">
                         <Image
@@ -185,7 +185,7 @@ export function SearchDialog({
                     key={term}
                     type="button"
                     onClick={() => goToSearch(term)}
-                    className="rounded-full border border-border bg-white px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-primary/40 hover:text-primary"
+                    className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-primary/40 hover:text-primary"
                   >
                     {term}
                   </button>

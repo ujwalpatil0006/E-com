@@ -23,7 +23,7 @@ export function WishlistView({ recommendations }: { recommendations: ProductCard
         <div className="h-8 w-40 animate-pulse rounded bg-muted" />
         <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {[1, 2, 3, 4].map((item) => (
-            <div key={item} className="aspect-[4/5] animate-pulse rounded-xl bg-muted" />
+            <div key={item} className="aspect-[4/5] animate-pulse rounded-sm bg-muted" />
           ))}
         </div>
       </div>
@@ -31,30 +31,25 @@ export function WishlistView({ recommendations }: { recommendations: ProductCard
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="container-page py-10 lg:py-14">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-ink/10 pb-8">
         <div>
-          <p className="font-mono text-[0.65rem] tracking-[0.24em] text-primary uppercase">
-            Saved for later
-          </p>
-          <h1 className="mt-2 font-heading text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Wishlist
-          </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {items.length ? `${items.length} saved ${items.length === 1 ? "piece" : "pieces"}` : "Your saved pieces will appear here"}
+          <p className="eyebrow text-stone">Saved for later</p>
+          <h1 className="display-md mt-3">Wishlist</h1>
+          <p className="mt-2 text-[0.68rem] tracking-[0.14em] text-stone uppercase">
+            {items.length
+              ? `${items.length} saved ${items.length === 1 ? "piece" : "pieces"}`
+              : "Your saved pieces will appear here"}
           </p>
         </div>
         {items.length ? (
-          <Button
-            variant="outline"
-            className="h-9 px-4 text-xs"
-            render={
-              <Link href="/shop">
-                Continue shopping
-                <ArrowRight className="size-3.5" />
-              </Link>
-            }
-          />
+          <Link
+            href="/shop"
+            className="link-underline inline-flex items-center gap-2 text-[0.64rem] tracking-[0.22em] uppercase"
+          >
+            Continue shopping
+            <ArrowRight className="size-3.5 stroke-[1.4]" />
+          </Link>
         ) : null}
       </div>
 
@@ -62,7 +57,7 @@ export function WishlistView({ recommendations }: { recommendations: ProductCard
         <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
           {items.map((item) => (
             <div key={item.productId} className="group">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-muted">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-muted">
                 <Link href={`/product/${item.slug}`} className="absolute inset-0">
                   <Image
                     src={item.image}
@@ -78,7 +73,7 @@ export function WishlistView({ recommendations }: { recommendations: ProductCard
                     remove(item.productId);
                     toast.success("Removed from wishlist", { description: item.name });
                   }}
-                  className="absolute top-2.5 right-2.5 grid size-8 place-items-center rounded-full bg-white/90 text-destructive shadow-sm backdrop-blur transition-colors hover:bg-white"
+                  className="absolute top-2.5 right-2.5 grid size-8 place-items-center rounded-full bg-card/90 text-destructive shadow-sm backdrop-blur transition-colors hover:bg-card"
                   aria-label="Remove from wishlist"
                 >
                   <Trash2 className="size-4" />
@@ -96,7 +91,7 @@ export function WishlistView({ recommendations }: { recommendations: ProductCard
                   <Button
                     variant="outline"
                     size="icon"
-                    className="h-9 w-9 bg-white"
+                    className="h-9 w-9 bg-card"
                     onClick={() => {
                       remove(item.productId);
                       toast.success("Removed from wishlist");
@@ -132,31 +127,26 @@ export function WishlistView({ recommendations }: { recommendations: ProductCard
           ))}
         </div>
       ) : (
-        <div className="mt-10 flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-white px-6 py-20 text-center">
-          <span className="grid size-16 place-items-center rounded-full bg-muted">
-            <Heart className="size-7 text-muted-foreground" />
-          </span>
-          <h2 className="mt-5 font-heading text-xl font-semibold text-ink">
-            No saved pieces yet
-          </h2>
-          <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-            Tap the heart on any product to keep it here. We will notify you if the price drops.
+        <div className="mt-10 flex flex-col items-center justify-center border border-ink/10 px-6 py-24 text-center">
+          <Heart className="size-6 stroke-[1.2] text-stone" />
+          <h2 className="mt-6 font-heading text-[1.9rem]">No saved pieces yet</h2>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-stone">
+            Tap the heart on any piece to keep it here. We will let you know if it returns or the
+            price changes.
           </p>
-          <Button
-            className="mt-5 h-10 px-5"
-            render={
-              <Link href="/shop">
-                Discover the collection
-                <ArrowRight className="size-4" />
-              </Link>
-            }
-          />
+          <Link
+            href="/shop"
+            className="mt-8 inline-flex h-11 items-center gap-2 bg-ink px-7 text-[0.64rem] tracking-[0.22em] text-ivory uppercase transition-opacity hover:opacity-85"
+          >
+            Discover the collection
+            <ArrowRight className="size-3.5" />
+          </Link>
         </div>
       )}
 
       {recommendations.length ? (
-        <div className="mt-14 border-t border-border pt-10">
-          <h2 className="font-heading text-2xl font-semibold text-ink">You might also love</h2>
+        <div className="mt-20 border-t border-ink/10 pt-12">
+          <h2 className="font-heading text-[1.8rem]">You might also love</h2>
           <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
             {recommendations.map((product) => (
               <ProductCard key={product.id} product={product} />

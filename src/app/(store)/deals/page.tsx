@@ -43,13 +43,13 @@ export default async function DealsPage() {
           }}
         />
         <div className="relative mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[0.66rem] font-medium tracking-[0.16em] text-white/75 uppercase">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-card/5 px-3 py-1.5 text-[0.66rem] font-medium tracking-[0.16em] text-white/75 uppercase">
             <Zap className="size-3.5 text-cyan-brand" />
             Limited time
           </div>
           <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
-              <h1 className="font-heading text-4xl leading-[1.02] font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+              <h1 className="font-heading text-4xl leading-[1.02] font-normal tracking-tight sm:text-5xl lg:text-6xl">
                 {flashSale ? flashSale.title : "The deal edit"}
               </h1>
               <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/60 sm:text-base">
@@ -87,7 +87,7 @@ export default async function DealsPage() {
                 <ProductCard
                   product={item.product}
                   priceOverride={item.salePrice}
-                  className="rounded-xl border border-border/60 bg-white p-2"
+                  className="rounded-sm border border-border/60 bg-card p-2"
                 />
               </div>
             ))}
@@ -96,14 +96,14 @@ export default async function DealsPage() {
       ) : null}
 
       {coupons.length ? (
-        <section className="border-y border-border bg-white">
+        <section className="border-y border-border bg-card">
           <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10">
             <div className="flex items-end justify-between gap-4">
               <div>
                 <p className="font-mono text-[0.65rem] tracking-[0.22em] text-primary uppercase">
                   Stack the savings
                 </p>
-                <h2 className="mt-1.5 font-heading text-2xl font-semibold text-ink">
+                <h2 className="mt-1.5 font-heading text-2xl font-normal text-ink">
                   Live coupons
                 </h2>
               </div>
@@ -113,7 +113,7 @@ export default async function DealsPage() {
               {coupons.map((coupon) => (
                 <div
                   key={coupon.id}
-                  className="relative overflow-hidden rounded-xl border border-dashed border-primary/35 bg-primary/[0.03] p-4"
+                  className="relative overflow-hidden rounded-sm border border-dashed border-primary/35 bg-primary/[0.03] p-4"
                 >
                   <div className="flex items-center justify-between">
                     <Tag className="size-4 text-primary" />
@@ -170,13 +170,13 @@ export default async function DealsPage() {
                 <Link
                   key={bundle.id}
                   href={`/product/${bundle.product.slug}`}
-                  className="group rounded-xl border border-border bg-white p-3 transition-colors hover:border-primary/40"
+                  className="group rounded-sm border border-border bg-card p-3 transition-colors hover:border-primary/40"
                 >
                   <div className="flex gap-2">
                     {[bundle.product, bundle.bundledProduct].map((product) => (
                       <div
                         key={product.id}
-                        className="relative aspect-[4/5] w-1/2 overflow-hidden rounded-lg bg-muted"
+                        className="relative aspect-[4/5] w-1/2 overflow-hidden rounded-sm bg-muted"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -202,18 +202,18 @@ export default async function DealsPage() {
       ) : null}
 
       <section className="mx-auto max-w-[1440px] px-4 pb-16 sm:px-6 lg:px-10">
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-ink px-6 py-8 text-white sm:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-sm bg-ink px-6 py-8 text-white sm:px-8">
           <div>
             <p className="flex items-center gap-1.5 text-[0.65rem] tracking-[0.2em] text-cyan-brand uppercase">
               <Sparkles className="size-3.5" />
               Members save more
             </p>
-            <h2 className="mt-2 font-heading text-2xl font-semibold">
+            <h2 className="mt-2 font-heading text-2xl font-normal">
               Join VELORA for early access to every drop.
             </h2>
           </div>
           <Button
-            className="h-10 gap-2 bg-white px-5 text-sm font-semibold text-ink hover:bg-white/90"
+            className="h-10 gap-2 bg-card px-5 text-sm font-semibold text-ink hover:bg-card/90"
             render={
               <Link href="/register">
                 Create account

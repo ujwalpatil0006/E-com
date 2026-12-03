@@ -185,7 +185,7 @@ export function AddressBook({ initialAddresses }: { initialAddresses: AccountAdd
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="font-heading text-2xl font-semibold tracking-tight text-ink">
+          <h1 className="font-heading text-2xl font-normal tracking-tight text-ink">
             Addresses
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -204,7 +204,7 @@ export function AddressBook({ initialAddresses }: { initialAddresses: AccountAdd
             <article
               key={address.id}
               className={cn(
-                "rounded-xl border bg-white p-5",
+                "rounded-sm border bg-card p-5",
                 address.isDefault ? "border-primary/40" : "border-border",
               )}
             >
@@ -287,11 +287,11 @@ export function AddressBook({ initialAddresses }: { initialAddresses: AccountAdd
           ))}
         </div>
       ) : (
-        <div className="flex flex-col items-center rounded-xl border border-dashed border-border bg-white px-6 py-16 text-center">
+        <div className="flex flex-col items-center rounded-sm border border-dashed border-border bg-card px-6 py-16 text-center">
           <span className="grid size-14 place-items-center rounded-full bg-muted">
             <MapPin className="size-6 text-muted-foreground" />
           </span>
-          <h2 className="mt-4 font-heading text-lg font-semibold text-ink">No saved addresses</h2>
+          <h2 className="mt-4 font-heading text-lg font-normal text-ink">No saved addresses</h2>
           <p className="mt-1 max-w-xs text-sm text-muted-foreground">
             Add one now and checkout will be quicker next time.
           </p>
@@ -303,10 +303,10 @@ export function AddressBook({ initialAddresses }: { initialAddresses: AccountAdd
 
       {open ? (
         <div className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-ink/60 p-4 backdrop-blur-sm">
-          <div className="my-8 w-full max-w-lg rounded-xl border border-border bg-white p-6 shadow-2xl">
+          <div className="my-8 w-full max-w-lg rounded-sm border border-border bg-card p-6 shadow-2xl">
             <div className="flex items-start justify-between">
               <div>
-                <h2 className="font-heading text-lg font-semibold text-ink">
+                <h2 className="font-heading text-lg font-normal text-ink">
                   {editingId ? "Edit address" : "New address"}
                 </h2>
                 <p className="mt-1 text-xs text-muted-foreground">

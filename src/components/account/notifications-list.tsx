@@ -80,7 +80,7 @@ export function NotificationsList({ initial }: { initial: NotificationDTO[] }) {
           <p className="font-mono text-[0.62rem] tracking-[0.22em] text-primary uppercase">
             Inbox
           </p>
-          <h1 className="mt-1.5 font-heading text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          <h1 className="mt-1.5 font-heading text-2xl font-normal tracking-tight text-ink sm:text-3xl">
             Notifications
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -105,7 +105,7 @@ export function NotificationsList({ initial }: { initial: NotificationDTO[] }) {
       </div>
 
       {items.length ? (
-        <div className="overflow-hidden rounded-xl border border-border bg-white">
+        <div className="overflow-hidden rounded-sm border border-border bg-card">
           <div className="divide-y divide-border">
             {items.map((item) => {
               const Icon = icons[item.type] ?? Bell;
@@ -172,11 +172,11 @@ export function NotificationsList({ initial }: { initial: NotificationDTO[] }) {
           </div>
         </div>
       ) : (
-        <div className="flex flex-col items-center rounded-xl border border-dashed border-border bg-white px-6 py-16 text-center">
+        <div className="flex flex-col items-center rounded-sm border border-dashed border-border bg-card px-6 py-16 text-center">
           <span className="grid size-14 place-items-center rounded-full bg-muted">
             <Bell className="size-6 text-muted-foreground" />
           </span>
-          <h2 className="mt-4 font-heading text-lg font-semibold text-ink">No notifications</h2>
+          <h2 className="mt-4 font-heading text-lg font-normal text-ink">No notifications</h2>
           <p className="mt-1 max-w-xs text-sm text-muted-foreground">
             Order updates, price drops and rewards will land here.
           </p>

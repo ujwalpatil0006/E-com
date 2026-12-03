@@ -24,7 +24,7 @@ export function ReviewForm({ slug }: { slug: string }) {
 
   if (done) {
     return (
-      <p className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-xs text-emerald-700">
+      <p className="rounded-sm border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-xs text-emerald-700">
         Thanks — your review is live.
       </p>
     );
@@ -79,7 +79,7 @@ export function ReviewForm({ slug }: { slug: string }) {
   return (
     <form
       onSubmit={submit}
-      className="w-full space-y-3 rounded-xl border border-border bg-white p-4 sm:max-w-md"
+      className="w-full space-y-3 rounded-sm border border-border bg-card p-4 sm:max-w-md"
     >
       <div>
         <p className="text-sm font-medium text-ink">Share your experience</p>

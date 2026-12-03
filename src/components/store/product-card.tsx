@@ -1,12 +1,14 @@
 "use client";
 
-import Link from "next/link";
+import { useState } from "react";
 import Image from "next/image";
-import { Heart, Plus, ShoppingBag, Star } from "lucide-react";
+import Link from "next/link";
+import { Heart, ShoppingBag, X } from "lucide-react";
 import { toast } from "sonner";
 
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useHydrated } from "@/hooks/use-hydrated";
-import { discountPercent, formatCompact, formatCurrency } from "@/lib/format";
+import { discountPercent, formatCurrency } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { ProductCard as ProductCardData } from "@/server/repositories/catalog";
 import { useCartStore } from "@/stores/cart-store";
@@ -31,6 +33,15 @@ export function ProductCard({
   const effectivePrice = priceOverride ?? product.price;
   const compareAt = priceOverride ? product.price : product.compareAtPrice;
   const discount = discountPercent(effectivePrice, compareAt);
+  const [quickView, setQuickView] = useState(false);
+
+  const label = product.isNewArrival
+    ? "New"
+    : product.isTrending
+      ? "Most wanted"
+      : discount > 0
+        ? `−${discount}%`
+        : null;
 
   function handleWishlist(event: React.MouseEvent) {
     event.preventDefault();
@@ -51,10 +62,7 @@ export function ProductCard({
     });
   }
 
-  function handleQuickAdd(event: React.MouseEvent) {
-    event.preventDefault();
-    event.stopPropagation();
-
+  function addToBag() {
     if (!product.defaultVariant || product.defaultVariant.stock <= 0) {
       toast.error("This piece is currently out of stock");
       return;
@@ -77,120 +85,188 @@ export function ProductCard({
     );
 
     toast.success("Added to bag", { description: product.name });
+    setQuickView(false);
   }
 
   return (
-    <Link
-      href={`/product/${product.slug}`}
-      className={cn("group block", className)}
-      aria-label={product.name}
-    >
-      <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-muted">
+    <div className={cn("group relative", className)}>
+      <div className="relative aspect-[3/4] overflow-hidden bg-muted">
+        <Link
+          href={`/product/${product.slug}`}
+          className="absolute inset-0 z-10"
+          aria-label={product.name}
+        >
+          <span className="sr-only">{product.name}</span>
+        </Link>
+
         <Image
           src={product.image}
           alt={product.name}
           fill
           priority={priority}
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+          className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
         />
-        <Image
-          src={product.hoverImage}
-          alt=""
-          fill
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-          className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        />
+        {product.hoverImage !== product.image ? (
+          <Image
+            src={product.hoverImage}
+            alt=""
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-cover opacity-0 transition-opacity duration-[900ms] ease-out group-hover:opacity-100"
+          />
+        ) : null}
 
-        <div className="absolute top-2.5 left-2.5 flex flex-col gap-1.5">
-          {product.isNewArrival ? (
-            <span className="rounded-full bg-white/95 px-2 py-1 text-[0.6rem] font-semibold tracking-[0.08em] text-ink uppercase backdrop-blur">
-              New
-            </span>
-          ) : null}
-          {discount > 0 ? (
-            <span className="rounded-full bg-destructive px-2 py-1 text-[0.6rem] font-semibold text-white">
-              −{discount}%
-            </span>
-          ) : null}
-          {product.isTrending && !product.isNewArrival ? (
-            <span className="rounded-full bg-ink/90 px-2 py-1 text-[0.6rem] font-semibold tracking-[0.08em] text-white uppercase backdrop-blur">
-              Trending
-            </span>
-          ) : null}
-        </div>
+        {label ? (
+          <span className="absolute top-3 left-3 z-20 text-[0.58rem] tracking-[0.24em] text-ink uppercase mix-blend-normal">
+            {label}
+          </span>
+        ) : null}
 
         <button
           type="button"
           onClick={handleWishlist}
           aria-label={wishlisted ? "Remove from wishlist" : "Save to wishlist"}
           className={cn(
-            "absolute top-2.5 right-2.5 grid size-8 place-items-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur transition-all hover:scale-105 hover:bg-white",
-            wishlisted && "text-destructive",
+            "absolute top-2.5 right-2.5 z-20 grid size-9 place-items-center bg-transparent text-ink/80 transition-all duration-300 hover:text-ink focus-visible:text-ink sm:opacity-0 sm:group-hover:opacity-100",
+            wishlisted && "text-destructive sm:opacity-100",
           )}
         >
-          <Heart className={cn("size-4", wishlisted && "fill-current")} />
+          <Heart className={cn("size-[1.05rem] stroke-[1.3]", wishlisted && "fill-current")} />
         </button>
 
-        <button
-          type="button"
-          onClick={handleQuickAdd}
-          disabled={!product.inStock}
-          className="absolute right-2.5 bottom-2.5 left-2.5 flex h-9 translate-y-2 items-center justify-center gap-2 rounded-lg bg-ink/92 text-xs font-semibold text-white opacity-0 backdrop-blur transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-60 max-sm:translate-y-0 max-sm:opacity-100"
-        >
-          {product.inStock ? (
-            <>
-              <ShoppingBag className="size-3.5" />
-              Quick add
-            </>
-          ) : (
-            "Out of stock"
-          )}
-        </button>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 translate-y-full p-3 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 max-sm:hidden">
+          <button
+            type="button"
+            onClick={() => setQuickView(true)}
+            className="pointer-events-auto w-full border border-ink/15 bg-ivory/95 py-2.5 text-[0.6rem] tracking-[0.22em] uppercase backdrop-blur transition-colors hover:bg-ivory"
+          >
+            Quick view
+          </button>
+        </div>
+
+        {!product.inStock ? (
+          <span className="absolute inset-x-0 bottom-0 z-20 bg-ivory/90 py-2 text-center text-[0.58rem] tracking-[0.22em] uppercase">
+            Sold out
+          </span>
+        ) : null}
       </div>
 
-      <div className="mt-3 space-y-1">
-        <div className="flex items-center justify-between gap-2">
-          <p className="truncate text-[0.65rem] font-medium tracking-[0.14em] text-muted-foreground uppercase">
-            {product.brand}
-          </p>
-          <span className="flex shrink-0 items-center gap-1 text-[0.68rem] text-muted-foreground">
-            <Star className="size-3 fill-amber-400 text-amber-400" />
-            {product.ratingAvg.toFixed(1)}
-            <span className="hidden sm:inline">({formatCompact(product.ratingCount)})</span>
-          </span>
-        </div>
-        <h3 className="line-clamp-1 text-sm font-medium text-ink transition-colors group-hover:text-primary">
-          {product.name}
-        </h3>
-        <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold text-ink">{formatCurrency(effectivePrice)}</span>
+      <div className="mt-4 flex items-start justify-between gap-3">
+        <Link href={`/product/${product.slug}`} className="min-w-0 flex-1">
+          <p className="text-[0.58rem] tracking-[0.22em] text-stone uppercase">{product.brand}</p>
+          <h3 className="mt-1.5 truncate text-[0.88rem] leading-snug text-ink">{product.name}</h3>
+          {product.colors.length ? (
+            <div className="mt-2 flex items-center gap-1.5">
+              {product.colors.slice(0, 4).map((color) => (
+                <span
+                  key={color.name}
+                  title={color.name}
+                  className="size-2 rounded-full ring-1 ring-ink/15 ring-offset-1 ring-offset-background"
+                  style={{ backgroundColor: color.hex ?? "#d4d4d8" }}
+                />
+              ))}
+              {product.colors.length > 4 ? (
+                <span className="text-[0.55rem] text-stone">+{product.colors.length - 4}</span>
+              ) : null}
+            </div>
+          ) : null}
+        </Link>
+        <div className="shrink-0 text-right">
+          <p className="text-[0.85rem] tabular-nums text-ink">{formatCurrency(effectivePrice)}</p>
           {compareAt && compareAt > effectivePrice ? (
-            <span className="text-xs text-muted-foreground line-through">
+            <p className="mt-0.5 text-[0.7rem] tabular-nums text-stone line-through">
               {formatCurrency(compareAt)}
-            </span>
+            </p>
           ) : null}
         </div>
-        <div className="flex items-center justify-between pt-0.5">
-          <div className="flex items-center gap-1">
-            {product.colors.slice(0, 4).map((color) => (
-              <span
-                key={color.name}
-                title={color.name}
-                className="size-2.5 rounded-full border border-black/10"
-                style={{ backgroundColor: color.hex ?? "#d4d4d8" }}
-              />
-            ))}
-            {product.colors.length > 4 ? (
-              <span className="text-[0.6rem] text-muted-foreground">+{product.colors.length - 4}</span>
-            ) : null}
-          </div>
-          <span className="flex items-center gap-1 text-[0.62rem] text-muted-foreground">
-            <Plus className="size-2.5" />
-            {formatCompact(product.soldCount)} sold
-          </span>
-        </div>
       </div>
-    </Link>
+
+      <Dialog open={quickView} onOpenChange={setQuickView}>
+        <DialogContent
+          showCloseButton={false}
+          className="max-w-3xl gap-0 overflow-hidden border-ink/10 bg-ivory p-0"
+        >
+          <DialogTitle className="sr-only">{product.name} quick view</DialogTitle>
+          <div className="grid sm:grid-cols-2">
+            <div className="relative aspect-[3/4] bg-muted sm:aspect-auto sm:min-h-[480px]">
+              <Image
+                src={product.image}
+                alt={product.name}
+                fill
+                sizes="(max-width: 640px) 100vw, 380px"
+                className="object-cover"
+              />
+            </div>
+            <div className="relative flex flex-col justify-center p-6 sm:p-9">
+              <button
+                type="button"
+                onClick={() => setQuickView(false)}
+                aria-label="Close quick view"
+                className="absolute top-4 right-4 grid size-8 place-items-center text-ink/60 transition-colors hover:text-ink"
+              >
+                <X className="size-4" />
+              </button>
+
+              <p className="text-[0.58rem] tracking-[0.22em] text-stone uppercase">
+                {product.brand}
+              </p>
+              <h3 className="mt-2 font-heading text-[1.9rem] leading-tight">{product.name}</h3>
+              <div className="mt-3 flex items-baseline gap-2">
+                <span className="text-base tabular-nums">{formatCurrency(effectivePrice)}</span>
+                {compareAt && compareAt > effectivePrice ? (
+                  <span className="text-xs tabular-nums text-stone line-through">
+                    {formatCurrency(compareAt)}
+                  </span>
+                ) : null}
+              </div>
+
+              {product.colors.length ? (
+                <div className="mt-6">
+                  <p className="eyebrow text-stone">Colour</p>
+                  <div className="mt-3 flex items-center gap-2">
+                    {product.colors.map((color) => (
+                      <span
+                        key={color.name}
+                        title={color.name}
+                        className="size-4 rounded-full ring-1 ring-ink/20 ring-offset-2 ring-offset-ivory"
+                        style={{ backgroundColor: color.hex ?? "#d4d4d8" }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+
+              {product.sizes.length ? (
+                <div className="mt-5">
+                  <p className="eyebrow text-stone">Sizes</p>
+                  <p className="mt-2 text-xs tracking-[0.1em] text-ink/80">
+                    {product.sizes.join(" · ")}
+                  </p>
+                </div>
+              ) : null}
+
+              <div className="mt-7 flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={addToBag}
+                  disabled={!product.inStock}
+                  className="inline-flex h-11 items-center justify-center gap-2 bg-ink px-6 text-[0.64rem] tracking-[0.22em] text-ivory uppercase transition-opacity hover:opacity-85 disabled:opacity-40"
+                >
+                  <ShoppingBag className="size-3.5 stroke-[1.4]" />
+                  {product.inStock ? "Add to bag" : "Sold out"}
+                </button>
+                <Link
+                  href={`/product/${product.slug}`}
+                  className="link-underline mx-auto mt-1 text-[0.62rem] tracking-[0.2em] uppercase"
+                >
+                  View full details
+                </Link>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </div>
   );
 }

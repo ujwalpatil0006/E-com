@@ -3,12 +3,10 @@ import { ArrowUpRight, ShieldCheck } from "lucide-react";
 
 import { AccountNav } from "@/components/account/account-nav";
 import { AccountSignOut } from "@/components/account/account-signout";
+import { formatDate } from "@/lib/format";
 import { requireUser } from "@/lib/guards";
 import { loyaltyTiers, type LoyaltyTier } from "@/lib/loyalty";
-import {
-  getAccountProfile,
-  getUnreadNotificationCount,
-} from "@/server/repositories/account";
+import { getAccountProfile, getUnreadNotificationCount } from "@/server/repositories/account";
 
 export default async function AccountLayout({ children }: { children: React.ReactNode }) {
   const sessionUser = await requireUser("/account");
@@ -26,44 +24,39 @@ export default async function AccountLayout({ children }: { children: React.Reac
     .toUpperCase();
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
-      <div className="grid gap-8 lg:grid-cols-[240px_1fr]">
-        <aside className="space-y-4 lg:sticky lg:top-32 lg:self-start">
-          <div className="relative overflow-hidden rounded-xl bg-ink p-5 text-white">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 opacity-70"
-              style={{
-                background:
-                  "radial-gradient(circle at 85% 10%, rgba(102,88,245,0.55), transparent 50%), radial-gradient(circle at 10% 90%, rgba(82,214,216,0.25), transparent 45%)",
-              }}
-            />
-            <div className="relative">
-              <span className="grid size-11 place-items-center rounded-full bg-white/10 text-sm font-semibold ring-1 ring-white/20">
-                {initials || "V"}
+    <div className="container-page py-10 lg:py-14">
+      <div className="grid gap-10 lg:grid-cols-[248px_1fr] lg:gap-14">
+        <aside className="space-y-5 lg:sticky lg:top-32 lg:self-start">
+          <div className="bg-ink p-5 text-ivory">
+            <span className="grid size-11 place-items-center rounded-full border border-ivory/25 text-[0.7rem] tracking-[0.1em]">
+              {initials || "V"}
+            </span>
+            <p className="mt-4 truncate font-heading text-xl leading-tight">{name}</p>
+            <p className="truncate text-[0.65rem] text-ivory/50">{profile?.email}</p>
+            {profile?.createdAt ? (
+              <p className="mt-1 text-[0.58rem] tracking-[0.05em] text-ivory/35">
+                Member since {formatDate(profile.createdAt)}
+              </p>
+            ) : null}
+            <div className="mt-4 flex items-center justify-between gap-2 border-t border-ivory/15 pt-3">
+              <span className="text-[0.55rem] tracking-[0.2em] uppercase">
+                {loyaltyTiers[(profile?.loyaltyTier ?? "SILVER") as LoyaltyTier].label}
               </span>
-              <p className="mt-3 truncate font-heading text-base font-semibold">{name}</p>
-              <p className="truncate text-[0.68rem] text-white/50">{profile?.email}</p>
-              <div className="mt-3 flex items-center justify-between gap-2">
-                <span className="rounded-full border border-white/15 bg-white/5 px-2 py-0.5 text-[0.58rem] font-semibold tracking-wide uppercase">
-                  {loyaltyTiers[(profile?.loyaltyTier ?? "SILVER") as LoyaltyTier].label}
-                </span>
-                <span className="text-[0.62rem] text-white/50">
-                  {(profile?.loyaltyPoints ?? 0).toLocaleString("en-IN")} pts
-                </span>
-              </div>
+              <span className="text-[0.6rem] tabular-nums text-ivory/60">
+                {(profile?.loyaltyPoints ?? 0).toLocaleString("en-IN")} pts
+              </span>
             </div>
           </div>
 
-          <div className="rounded-xl border border-border bg-white p-2">
+          <div className="border border-ink/10 p-2">
             <AccountNav unreadCount={unreadCount} />
-            <div className="my-1 border-t border-border" />
+            <div className="my-2 h-px bg-ink/10" />
             {profile?.role === "ADMIN" ? (
               <Link
                 href="/admin"
-                className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/10"
+                className="flex items-center gap-2 px-3 py-2 text-[0.68rem] tracking-[0.12em] text-ink uppercase transition-opacity hover:opacity-60"
               >
-                <ShieldCheck className="size-4" />
+                <ShieldCheck className="size-3.5 stroke-[1.4]" />
                 Admin studio
                 <ArrowUpRight className="ml-auto size-3.5" />
               </Link>
@@ -71,9 +64,9 @@ export default async function AccountLayout({ children }: { children: React.Reac
             <AccountSignOut />
           </div>
 
-          <p className="hidden px-1 text-[0.62rem] leading-relaxed text-muted-foreground lg:block">
-            Need a hand? Reach us at{" "}
-            <a href="mailto:care@velora.shop" className="text-ink underline underline-offset-2">
+          <p className="hidden px-1 text-[0.65rem] leading-relaxed text-stone lg:block">
+            Need a hand?{" "}
+            <a href="mailto:care@velora.shop" className="link-underline text-ink">
               care@velora.shop
             </a>
           </p>

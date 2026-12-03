@@ -63,30 +63,31 @@ export function AccountMenu({ user }: { user: AccountMenuUser }) {
         type="button"
         onClick={() => setOpen((value) => !value)}
         className={cn(
-          "flex h-9 items-center gap-1.5 rounded-full border border-border bg-white pr-2 pl-1 transition-colors hover:border-primary/40",
-          open && "border-primary/40 bg-muted/50",
+          "flex size-10 items-center justify-center gap-1 transition-opacity hover:opacity-60",
+          open && "opacity-60",
         )}
         aria-expanded={open}
         aria-haspopup="menu"
+        aria-label="Account menu"
       >
-        <span className="grid size-7 place-items-center rounded-full bg-ink text-[0.65rem] font-semibold text-white">
+        <span className="grid size-7 place-items-center rounded-full border border-current text-[0.6rem] tracking-[0.06em]">
           {initials}
         </span>
         <ChevronDown
-          className={cn("size-3.5 text-muted-foreground transition-transform", open && "rotate-180")}
+          className={cn("size-3 transition-transform", open && "rotate-180")}
         />
       </button>
 
       {open ? (
         <div
           role="menu"
-          className="absolute right-0 z-50 mt-2 w-64 overflow-hidden rounded-xl border border-border bg-white shadow-xl shadow-ink/5"
+          className="absolute right-0 z-50 mt-2 w-64 overflow-hidden rounded-sm border border-border bg-card shadow-xl shadow-ink/5"
         >
           <div className="border-b border-border bg-muted/30 px-4 py-3.5">
-            <p className="truncate text-sm font-semibold text-ink">{user.name ?? "VELORA member"}</p>
-            <p className="truncate text-xs text-muted-foreground">{user.email}</p>
-            <p className="mt-2 inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[0.65rem] font-semibold text-primary">
-              <Sparkles className="size-3" />
+            <p className="truncate text-sm text-ink">{user.name ?? "VELORA member"}</p>
+            <p className="truncate text-xs text-stone">{user.email}</p>
+            <p className="mt-2 inline-flex items-center gap-1.5 text-[0.55rem] tracking-[0.2em] text-stone uppercase">
+              <Sparkles className="size-3 stroke-[1.4]" />
               {tierLabel[user.loyaltyTier]}
             </p>
           </div>
@@ -124,7 +125,7 @@ export function AccountMenu({ user }: { user: AccountMenuUser }) {
             <button
               type="button"
               onClick={() => signOut({ callbackUrl: "/" })}
-              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-destructive/5 hover:text-destructive"
+              className="flex w-full items-center gap-2.5 rounded-sm px-2.5 py-2 text-sm text-muted-foreground transition-colors hover:bg-destructive/5 hover:text-destructive"
             >
               <LogOut className="size-4" />
               Sign out
@@ -151,7 +152,7 @@ function MenuLink({
     <Link
       href={href}
       onClick={onSelect}
-      className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-ink transition-colors hover:bg-muted"
+      className="flex items-center gap-2.5 rounded-sm px-2.5 py-2 text-sm text-ink transition-colors hover:bg-muted"
       role="menuitem"
     >
       <Icon className="size-4 text-muted-foreground" />

@@ -129,10 +129,10 @@ export function CartView({ recommendations }: { recommendations: ProductCardData
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]">
           <div className="space-y-4">
             {[1, 2, 3].map((item) => (
-              <div key={item} className="h-32 animate-pulse rounded-xl bg-muted" />
+              <div key={item} className="h-32 animate-pulse rounded-sm bg-muted" />
             ))}
           </div>
-          <div className="h-72 animate-pulse rounded-xl bg-muted" />
+          <div className="h-72 animate-pulse rounded-sm bg-muted" />
         </div>
       </div>
     );
@@ -140,36 +140,36 @@ export function CartView({ recommendations }: { recommendations: ProductCardData
 
   if (!items.length) {
     return (
-      <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
+      <div className="container-page py-16 lg:py-24">
         <div className="mx-auto max-w-md text-center">
-          <span className="mx-auto grid size-16 place-items-center rounded-full bg-muted">
-            <ShoppingBag className="size-7 text-muted-foreground" />
+          <span className="mx-auto grid size-16 place-items-center border border-ink/15">
+            <ShoppingBag className="size-6 stroke-[1.2] text-stone" />
           </span>
-          <h1 className="mt-6 font-heading text-3xl font-semibold text-ink">Your bag is empty</h1>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Nothing here yet. Start with the new edit or browse trending pieces from the community.
+          <h1 className="display-md mt-7">Your bag is empty</h1>
+          <p className="mt-4 text-sm leading-relaxed text-stone">
+            Nothing here yet. Begin with the new collection, or browse the pieces the house is
+            known for.
           </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button
-              className="h-10 px-5"
-              render={
-                <Link href="/shop">
-                  Shop the collection
-                  <ArrowRight className="size-4" />
-                </Link>
-              }
-            />
-            <Button
-              variant="outline"
-              className="h-10 px-5"
-              render={<Link href="/deals">View deals</Link>}
-            />
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Link
+              href="/shop"
+              className="inline-flex h-11 items-center gap-2 bg-ink px-7 text-[0.64rem] tracking-[0.22em] text-ivory uppercase transition-opacity hover:opacity-85"
+            >
+              Shop the collection
+              <ArrowRight className="size-3.5" />
+            </Link>
+            <Link
+              href="/deals"
+              className="link-underline inline-flex h-11 items-center text-[0.64rem] tracking-[0.22em] uppercase"
+            >
+              View the sale
+            </Link>
           </div>
         </div>
 
         {recommendations.length ? (
-          <div className="mt-16 border-t border-border pt-10">
-            <h2 className="font-heading text-2xl font-semibold text-ink">Trending right now</h2>
+          <div className="mt-20 border-t border-ink/10 pt-12">
+            <h2 className="font-heading text-[1.8rem]">Trending right now</h2>
             <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
               {recommendations.map((product) => (
                 <ProductCard key={product.id} product={product} />
@@ -182,17 +182,13 @@ export function CartView({ recommendations }: { recommendations: ProductCardData
   }
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10 lg:py-14">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="container-page py-10 lg:py-14">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-ink/10 pb-8">
         <div>
-          <p className="font-mono text-[0.65rem] tracking-[0.24em] text-primary uppercase">
-            Almost yours
-          </p>
-          <h1 className="mt-2 font-heading text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Your bag
-          </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {items.reduce((count, item) => count + item.quantity, 0)} items · prices include taxes
+          <p className="eyebrow text-stone">Almost yours</p>
+          <h1 className="display-md mt-3">Your bag</h1>
+          <p className="mt-2 text-[0.68rem] tracking-[0.14em] text-stone uppercase">
+            {items.reduce((count, item) => count + item.quantity, 0)} items · taxes included
           </p>
         </div>
         <button
@@ -208,9 +204,9 @@ export function CartView({ recommendations }: { recommendations: ProductCardData
         </button>
       </div>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_370px] lg:gap-12">
+      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_360px] lg:gap-16">
         <div>
-          <div className="overflow-hidden rounded-xl border border-border bg-white">
+          <div className="overflow-hidden rounded-sm border border-border bg-card">
             {items.map((item, index) => (
               <div
                 key={item.variantId}
@@ -221,7 +217,7 @@ export function CartView({ recommendations }: { recommendations: ProductCardData
               >
                 <Link
                   href={`/product/${item.slug}`}
-                  className="relative aspect-[4/5] w-24 shrink-0 overflow-hidden rounded-lg bg-muted sm:w-28"
+                  className="relative aspect-[4/5] w-24 shrink-0 overflow-hidden rounded-sm bg-muted sm:w-28"
                 >
                   <Image
                     src={item.image}
@@ -258,7 +254,7 @@ export function CartView({ recommendations }: { recommendations: ProductCardData
 
                   <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-3">
                     <div className="flex items-center gap-2">
-                      <div className="flex h-9 items-center rounded-lg border border-border">
+                      <div className="flex h-9 items-center rounded-sm border border-border">
                         <button
                           type="button"
                           onClick={() => changeQuantity(item.variantId, item.quantity - 1)}
@@ -306,7 +302,7 @@ export function CartView({ recommendations }: { recommendations: ProductCardData
             ))}
           </div>
 
-          <div className="mt-4 rounded-xl border border-border bg-white p-4">
+          <div className="mt-4 rounded-sm border border-border bg-card p-4">
             <div className="flex items-center justify-between gap-3 text-xs">
               <span className="flex items-center gap-1.5 font-medium text-ink">
                 <Truck className="size-4 text-primary" />
@@ -318,21 +314,21 @@ export function CartView({ recommendations }: { recommendations: ProductCardData
             </div>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-primary to-cyan-brand transition-all"
+                className="h-full rounded-full bg-gradient-to-r from-ink to-ink transition-all"
                 style={{ width: `${freeShippingProgress}%` }}
               />
             </div>
           </div>
 
-          <div className="mt-4 flex items-center gap-2 rounded-xl border border-border bg-white p-4 text-xs text-muted-foreground">
+          <div className="mt-4 flex items-center gap-2 rounded-sm border border-border bg-card p-4 text-xs text-muted-foreground">
             <ShieldCheck className="size-4 shrink-0 text-primary" />
             Secure checkout with encrypted payments. 7-day returns on all orders.
           </div>
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="rounded-2xl border border-border bg-white p-5">
-            <h2 className="font-heading text-lg font-semibold text-ink">Order summary</h2>
+          <div className="rounded-sm border border-border bg-card p-5">
+            <p className="eyebrow text-stone">Order summary</p>
 
             <div className="mt-4 space-y-2.5 text-sm">
               <div className="flex justify-between text-muted-foreground">
@@ -369,7 +365,7 @@ export function CartView({ recommendations }: { recommendations: ProductCardData
               <div className="h-px bg-border" />
               <div className="flex items-baseline justify-between">
                 <span className="font-medium text-ink">Total</span>
-                <span className="font-heading text-xl font-semibold text-ink">
+                <span className="font-heading text-xl font-normal text-ink">
                   {formatCurrency(total)}
                 </span>
               </div>
@@ -382,7 +378,7 @@ export function CartView({ recommendations }: { recommendations: ProductCardData
                     value={couponCode}
                     onChange={(event) => setCouponCode(event.target.value.toUpperCase())}
                     placeholder="Coupon code"
-                    className="h-9 min-w-0 flex-1 rounded-lg border border-border bg-white px-3 font-mono text-xs text-ink outline-none focus:border-primary"
+                    className="h-9 min-w-0 flex-1 rounded-sm border border-border bg-card px-3 font-mono text-xs text-ink outline-none focus:border-primary"
                   />
                   <Button
                     type="submit"
@@ -404,7 +400,7 @@ export function CartView({ recommendations }: { recommendations: ProductCardData
                 )}
               </form>
             ) : (
-              <p className="mt-4 rounded-lg bg-emerald-50 px-3 py-2 text-[0.68rem] text-emerald-700">
+              <p className="mt-4 rounded-sm bg-emerald-50 px-3 py-2 text-[0.68rem] text-emerald-700">
                 You are saving {formatCurrency(coupon.discount)} with {coupon.code}.
               </p>
             )}
@@ -441,7 +437,7 @@ export function CartView({ recommendations }: { recommendations: ProductCardData
 
       {recommendations.length ? (
         <div className="mt-14 border-t border-border pt-10">
-          <h2 className="font-heading text-2xl font-semibold text-ink">You may also like</h2>
+          <h2 className="font-heading text-2xl font-normal text-ink">You may also like</h2>
           <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
             {recommendations.map((product) => (
               <ProductCard key={product.id} product={product} />

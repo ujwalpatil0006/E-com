@@ -1,3 +1,4 @@
+import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { AssistantWidget } from "@/components/store/assistant-widget";
 import { SiteFooter } from "@/components/store/site-footer";
 import { SiteHeader } from "@/components/store/site-header";
@@ -17,11 +18,14 @@ export default async function StoreLayout({ children }: { children: React.ReactN
 
   return (
     <div className="flex min-h-svh flex-col bg-background">
+      <ScrollProgress />
       <SiteHeader
         user={user}
         categories={categories.map((category) => ({
           name: category.name,
           slug: category.slug,
+          image: category.image,
+          description: category.description,
         }))}
       />
       <main className="flex-1">{children}</main>

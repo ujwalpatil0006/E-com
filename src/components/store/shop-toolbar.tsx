@@ -1,7 +1,6 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { X } from "lucide-react";
 
 import { sortOptions } from "@/components/store/shop-filters";
 import { formatCurrency } from "@/lib/format";
@@ -51,8 +50,12 @@ export function ShopToolbar({ total, facets }: { total: number; facets: Facets }
       label: facets.brands.find((entry) => entry.slug === slug)?.name ?? slug,
     });
   });
-  searchParams.getAll("size").forEach((size) => chips.push({ key: "size", value: size, label: `Size ${size}` }));
-  searchParams.getAll("color").forEach((color) => chips.push({ key: "color", value: color, label: color }));
+  searchParams.getAll("size").forEach((size) =>
+    chips.push({ key: "size", value: size, label: `Size ${size}` }),
+  );
+  searchParams.getAll("color").forEach((color) =>
+    chips.push({ key: "color", value: color, label: color }),
+  );
 
   const min = searchParams.get("minPrice");
   const max = searchParams.get("maxPrice");
@@ -76,34 +79,41 @@ export function ShopToolbar({ total, facets }: { total: number; facets: Facets }
   if (query) chips.push({ key: "q", label: `“${query}”` });
 
   return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground">
-          <span className="font-semibold text-ink">{total}</span>{" "}
-          {total === 1 ? "piece" : "pieces"}
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ink/10 pb-4">
+        <p className="text-[0.66rem] tracking-[0.18em] text-stone uppercase">
+          {total} {total === 1 ? "piece" : "pieces"}
         </p>
-        <label className="flex items-center gap-2 text-xs text-muted-foreground">
-          Sort by
-          <select
-            value={sort}
-            onChange={(event) => {
-              const params = new URLSearchParams(searchParams.toString());
-              params.set("sort", event.target.value);
-              push(params);
-            }}
-            className="h-8 rounded-md border border-border bg-white px-2 text-xs font-medium text-ink outline-none focus:border-primary"
-          >
-            {sortOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
+        <label className="flex items-center gap-3 text-[0.66rem] tracking-[0.18em] text-stone uppercase">
+          Sort
+          <span className="relative">
+            <select
+              value={sort}
+              onChange={(event) => {
+                const params = new URLSearchParams(searchParams.toString());
+                params.set("sort", event.target.value);
+                push(params);
+              }}
+              className="appearance-none border-b border-ink/25 bg-transparent pr-6 pb-1 text-[0.66rem] tracking-[0.18em] text-ink uppercase outline-none transition-colors hover:border-ink focus:border-ink"
+            >
+              {sortOptions.map((option) => (
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
+              ))}
+            </select>
+            <span
+              aria-hidden
+              className="pointer-events-none absolute top-0 right-0 text-[0.6rem] leading-none text-stone"
+            >
+              ▾
+            </span>
+          </span>
         </label>
       </div>
 
       {chips.length ? (
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {chips.map((chip) => (
             <button
               key={`${chip.key}-${chip.value ?? chip.label}`}
@@ -118,14 +128,30 @@ export function ShopToolbar({ total, facets }: { total: number; facets: Facets }
                   remove(chip.key, chip.value);
                 }
               }}
-              className="inline-flex items-center gap-1 rounded-full border border-border bg-white py-1 pr-1.5 pl-2.5 text-[0.68rem] font-medium text-ink transition-colors hover:border-ink"
+              className="group inline-flex items-center gap-1.5 text-[0.62rem] tracking-[0.16em] text-ink uppercase"
             >
-              {chip.label}
-              <span className="grid size-4 place-items-center rounded-full bg-muted">
-                <X className="size-2.5" />
+              <span className="border-b border-ink/40 pb-0.5 transition-colors group-hover:border-ink">
+                {chip.label}
+              </span>
+              <span aria-hidden className="text-stone transition-colors group-hover:text-ink">
+                ×
               </span>
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => {
+              const params = new URLSearchParams();
+              const q = searchParams.get("q");
+              const sortValue = searchParams.get("sort");
+              if (q) params.set("q", q);
+              if (sortValue) params.set("sort", sortValue);
+              push(params);
+            }}
+            className="text-[0.62rem] tracking-[0.16em] text-stone uppercase hover:text-ink"
+          >
+            Clear all
+          </button>
         </div>
       ) : null}
     </div>

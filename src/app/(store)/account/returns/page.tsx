@@ -32,7 +32,7 @@ export default async function ReturnsPage() {
           <p className="font-mono text-[0.62rem] tracking-[0.22em] text-primary uppercase">
             Easy exchanges
           </p>
-          <h1 className="mt-1.5 font-heading text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          <h1 className="mt-1.5 font-heading text-2xl font-normal tracking-tight text-ink sm:text-3xl">
             Returns
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -56,11 +56,11 @@ export default async function ReturnsPage() {
           {returns.map((request) => (
             <article
               key={request.id}
-              className="rounded-xl border border-border bg-white p-4"
+              className="rounded-sm border border-border bg-card p-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex gap-3">
-                  <div className="relative size-14 shrink-0 overflow-hidden rounded-lg bg-muted">
+                  <div className="relative size-14 shrink-0 overflow-hidden rounded-sm bg-muted">
                     {request.order.items[0]?.image ? (
                       <Image
                         src={request.order.items[0].image}
@@ -112,11 +112,11 @@ export default async function ReturnsPage() {
           ))}
         </div>
       ) : (
-        <div className="flex flex-col items-center rounded-xl border border-dashed border-border bg-white px-6 py-16 text-center">
+        <div className="flex flex-col items-center rounded-sm border border-dashed border-border bg-card px-6 py-16 text-center">
           <span className="grid size-14 place-items-center rounded-full bg-muted">
             <RotateCcw className="size-6 text-muted-foreground" />
           </span>
-          <h2 className="mt-4 font-heading text-lg font-semibold text-ink">No returns yet</h2>
+          <h2 className="mt-4 font-heading text-lg font-normal text-ink">No returns yet</h2>
           <p className="mt-1 max-w-xs text-sm text-muted-foreground">
             If something isn&apos;t right, open a delivered order and choose return or exchange.
           </p>
@@ -127,7 +127,7 @@ export default async function ReturnsPage() {
         </div>
       )}
 
-      <div className="rounded-xl border border-border bg-muted/20 p-4 text-xs text-muted-foreground">
+      <div className="rounded-sm border border-border bg-muted/20 p-4 text-xs text-muted-foreground">
         <p className="font-medium text-ink">How returns work</p>
         <p className="mt-1 leading-relaxed">
           Request within 15 days of delivery. Keep tags and packaging intact. Once approved, a
