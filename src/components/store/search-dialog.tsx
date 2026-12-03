@@ -23,6 +23,27 @@ type Suggestion = {
 
 const popular = ["Hoodie", "Running shoes", "Headphones", "Silk dress", "Serum", "Backpack"];
 
+function highlight(text: string, query: string) {
+  const terms = query
+    .toLowerCase()
+    .split(/\s+/)
+    .filter((term) => term.length >= 2);
+
+  if (!terms.length) return text;
+
+  const pattern = new RegExp(`(${terms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
+
+  return text.split(pattern).map((part, index) =>
+    terms.includes(part.toLowerCase()) ? (
+      <mark key={index} className="bg-transparent font-medium text-clay">
+        {part}
+      </mark>
+    ) : (
+      part
+    ),
+  );
+}
+
 export function SearchDialog({
   open,
   onOpenChange,
@@ -62,7 +83,7 @@ export function SearchDialog({
       } finally {
         setLoading(false);
       }
-    }, 220);
+    }, 120);
 
     return () => {
       controller.abort();
@@ -133,7 +154,19 @@ export function SearchDialog({
 
         <div className="max-h-[52vh] overflow-y-auto p-3">
           {query.trim().length >= 2 ? (
-            results.length ? (
+            loading && !results.length ? (
+              <div className="space-y-1 px-1 py-1" aria-busy="true">
+                {[0, 1, 2].map((row) => (
+                  <div key={row} className="flex items-center gap-3 px-2 py-2.5">
+                    <span className="size-12 shrink-0 animate-pulse bg-muted" />
+                    <span className="flex-1 space-y-2">
+                      <span className="block h-2.5 w-2/3 animate-pulse bg-muted" />
+                      <span className="block h-2 w-1/3 animate-pulse bg-muted" />
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ) : results.length ? (
               <ul className="space-y-1">
                 {results.map((product) => (
                   <li key={product.id}>
@@ -153,7 +186,7 @@ export function SearchDialog({
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-medium text-ink">
-                          {product.name}
+                          {highlight(product.name, query)}
                         </span>
                         <span className="block text-xs text-muted-foreground">
                           {product.brand} · {product.category}

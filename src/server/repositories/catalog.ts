@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 const productCardInclude = {
   category: { select: { name: true, slug: true } },
   brand: { select: { name: true, slug: true } },
-  images: { orderBy: { sortOrder: "asc" }, take: 2 },
+  images: { orderBy: { sortOrder: "asc" }, take: 8 },
   variants: {
     where: { isActive: true },
     select: { id: true, size: true, color: true, colorHex: true, price: true, stock: true },
@@ -54,6 +54,17 @@ export function toProductCard(product: ProductWithCardData): ProductCard {
   const defaultVariant =
     product.variants.find((variant) => variant.stock > 0) ?? product.variants[0] ?? null;
 
+  // Cards preview the colourway of the default variant and a shared editorial
+  // frame, never a different colour of the same piece.
+  const heroColor = defaultVariant?.color ?? null;
+  const heroImage =
+    product.images.find((image) => image.color === heroColor) ?? product.images[0] ?? null;
+  const hoverImage =
+    product.images.find(
+      (image) =>
+        image.id !== heroImage?.id && (image.color === null || image.color === heroColor),
+    ) ?? heroImage;
+
   return {
     id: product.id,
     name: product.name,
@@ -63,8 +74,8 @@ export function toProductCard(product: ProductWithCardData): ProductCard {
     ratingAvg: product.ratingAvg,
     ratingCount: product.ratingCount,
     soldCount: product.soldCount,
-    image: product.images[0]?.url ?? "/placeholder.svg",
-    hoverImage: product.images[1]?.url ?? product.images[0]?.url ?? "/placeholder.svg",
+    image: heroImage?.url ?? "/placeholder.svg",
+    hoverImage: hoverImage?.url ?? "/placeholder.svg",
     brand: product.brand.name,
     brandSlug: product.brand.slug,
     category: product.category.name,
@@ -157,17 +168,26 @@ export async function getProducts(filters: CatalogFilters = {}) {
   const page = Math.max(1, filters.page ?? 1);
   const perPage = Math.min(48, Math.max(1, filters.perPage ?? 12));
 
+  const terms = (filters.q ?? "")
+    .split(/\s+/)
+    .map((term) => term.trim())
+    .filter(Boolean);
+
   const where: Prisma.ProductWhereInput = {
     status: "ACTIVE",
     deletedAt: null,
-    ...(filters.q
+    ...(terms.length
       ? {
-          OR: [
-            { name: { contains: filters.q, mode: "insensitive" } },
-            { description: { contains: filters.q, mode: "insensitive" } },
-            { tags: { hasSome: [filters.q.toLowerCase()] } },
-            { brand: { name: { contains: filters.q, mode: "insensitive" } } },
-          ],
+          AND: terms.map((term) => ({
+            OR: [
+              { name: { contains: term, mode: "insensitive" } },
+              { description: { contains: term, mode: "insensitive" } },
+              { tags: { hasSome: [term.toLowerCase()] } },
+              { brand: { name: { contains: term, mode: "insensitive" } } },
+              { category: { name: { contains: term, mode: "insensitive" } } },
+              { variants: { some: { color: { contains: term, mode: "insensitive" } } } },
+            ],
+          })),
         }
       : {}),
     ...(filters.categories?.length
@@ -283,6 +303,18 @@ export async function getRelatedProducts(productId: string, categoryId: string, 
   });
 
   return products.map(toProductCard);
+}
+
+export async function getProductsBySlugs(slugs: string[]) {
+  if (!slugs.length) return [];
+
+  const products = await db.product.findMany({
+    where: { slug: { in: slugs }, status: "ACTIVE", deletedAt: null },
+    include: productCardInclude,
+  });
+
+  const bySlug = new Map(products.map((product) => [product.slug, toProductCard(product)]));
+  return slugs.flatMap((slug) => bySlug.get(slug) ?? []);
 }
 
 export async function getProductsByIds(ids: string[]) {

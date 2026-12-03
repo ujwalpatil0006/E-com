@@ -19,7 +19,9 @@
     "db:studio": "prisma studio",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "db:sync": "tsx prisma/sync-catalog.ts",
+    "images:upscale": "node scripts/upscale-images.mjs"
   },
   "engines": {
     "node": ">=20.19.0"
@@ -75,6 +77,7 @@
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "prisma": "7.10.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "tsx": "^4.23.15",
     "typescript": "^5",

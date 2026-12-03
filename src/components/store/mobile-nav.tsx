@@ -126,7 +126,7 @@ export function MobileNav({ open, onOpenChange, categories, user }: MobileNavPro
               {[
                 { label: "The house", href: "/about" },
                 { label: "Contact", href: "/contact" },
-                { label: "Journal", href: "/about#journal" },
+                { label: "Journal", href: "/journal" },
                 { label: "Wishlist", href: "/wishlist" },
                 { label: "Track order", href: "/account/orders" },
                 { label: "Flash edits", href: "/deals" },

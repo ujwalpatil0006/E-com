@@ -12,6 +12,7 @@ import { discountPercent, formatCurrency } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { ProductCard as ProductCardData } from "@/server/repositories/catalog";
 import { useCartStore } from "@/stores/cart-store";
+import { useUIStore } from "@/stores/ui-store";
 import { useWishlistStore } from "@/stores/wishlist-store";
 
 export function ProductCard({
@@ -27,6 +28,7 @@ export function ProductCard({
 }) {
   const hydrated = useHydrated();
   const addItem = useCartStore((state) => state.addItem);
+  const openCart = useUIStore((state) => state.openCart);
   const wishlistItems = useWishlistStore((state) => state.items);
   const toggleWishlist = useWishlistStore((state) => state.toggle);
   const wishlisted = hydrated && wishlistItems.some((item) => item.productId === product.id);
@@ -84,8 +86,8 @@ export function ProductCard({
       1,
     );
 
-    toast.success("Added to bag", { description: product.name });
     setQuickView(false);
+    openCart();
   }
 
   return (
@@ -107,15 +109,6 @@ export function ProductCard({
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
           className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
         />
-        {product.hoverImage !== product.image ? (
-          <Image
-            src={product.hoverImage}
-            alt=""
-            fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-cover opacity-0 transition-opacity duration-[900ms] ease-out group-hover:opacity-100"
-          />
-        ) : null}
 
         {label ? (
           <span className="absolute top-3 left-3 z-20 text-[0.58rem] tracking-[0.24em] text-ink uppercase mix-blend-normal">
@@ -152,17 +145,36 @@ export function ProductCard({
         ) : null}
       </div>
 
-      <div className="mt-4 flex items-start justify-between gap-3">
-        <Link href={`/product/${product.slug}`} className="min-w-0 flex-1">
-          <p className="text-[0.58rem] tracking-[0.22em] text-stone uppercase">{product.brand}</p>
-          <h3 className="mt-1.5 truncate text-[0.88rem] leading-snug text-ink">{product.name}</h3>
-          {product.colors.length ? (
-            <div className="mt-2 flex items-center gap-1.5">
+      <div className="mt-4 flex flex-col gap-2.5">
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="truncate text-[0.55rem] tracking-[0.26em] text-stone uppercase">
+            {product.brand}
+          </p>
+          <div className="flex shrink-0 items-baseline gap-2 tabular-nums">
+            {compareAt && compareAt > effectivePrice ? (
+              <span className="text-[0.68rem] text-stone/70 line-through">
+                {formatCurrency(compareAt)}
+              </span>
+            ) : null}
+            <span className="text-[0.85rem] text-ink">{formatCurrency(effectivePrice)}</span>
+          </div>
+        </div>
+
+        <Link href={`/product/${product.slug}`} className="block">
+          <h3 className="line-clamp-2 min-h-[2.7em] font-heading text-[1rem] leading-snug text-ink">
+            {product.name}
+          </h3>
+        </Link>
+
+        {product.colors.length ? (
+          <div className="flex items-center justify-between gap-3 border-t border-ink/10 pt-2.5">
+            <div className="flex items-center gap-1.5">
               {product.colors.slice(0, 4).map((color) => (
                 <span
                   key={color.name}
                   title={color.name}
-                  className="size-2 rounded-full ring-1 ring-ink/15 ring-offset-1 ring-offset-background"
+                  aria-label={color.name}
+                  className="size-2.5 rounded-full ring-1 ring-ink/15 ring-offset-1 ring-offset-background"
                   style={{ backgroundColor: color.hex ?? "#d4d4d8" }}
                 />
               ))}
@@ -170,16 +182,11 @@ export function ProductCard({
                 <span className="text-[0.55rem] text-stone">+{product.colors.length - 4}</span>
               ) : null}
             </div>
-          ) : null}
-        </Link>
-        <div className="shrink-0 text-right">
-          <p className="text-[0.85rem] tabular-nums text-ink">{formatCurrency(effectivePrice)}</p>
-          {compareAt && compareAt > effectivePrice ? (
-            <p className="mt-0.5 text-[0.7rem] tabular-nums text-stone line-through">
-              {formatCurrency(compareAt)}
-            </p>
-          ) : null}
-        </div>
+            <span className="shrink-0 text-[0.55rem] tracking-[0.16em] text-stone uppercase">
+              {product.colors.length} {product.colors.length === 1 ? "colour" : "colours"}
+            </span>
+          </div>
+        ) : null}
       </div>
 
       <Dialog open={quickView} onOpenChange={setQuickView}>

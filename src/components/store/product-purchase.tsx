@@ -11,6 +11,7 @@ import { discountPercent, formatCurrency } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useCartStore } from "@/stores/cart-store";
 import { useCompareStore } from "@/stores/compare-store";
+import { useUIStore } from "@/stores/ui-store";
 import { useWishlistStore } from "@/stores/wishlist-store";
 
 type Variant = {
@@ -25,7 +26,10 @@ type Variant = {
 
 export function ProductPurchase({
   product,
+  images,
   variants,
+  selectedColor,
+  onColorChange,
   flashSale,
 }: {
   product: {
@@ -37,12 +41,16 @@ export function ProductPurchase({
     compareAtPrice: number | null;
     image: string;
   };
+  images: { url: string; color: string | null }[];
   variants: Variant[];
+  selectedColor: string | null;
+  onColorChange: (color: string) => void;
   flashSale: { discountPercent: number; endsAt: Date; title: string } | null;
 }) {
   const router = useRouter();
   const hydrated = useHydrated();
   const addItem = useCartStore((state) => state.addItem);
+  const openCart = useUIStore((state) => state.openCart);
   const wishlistItems = useWishlistStore((state) => state.items);
   const toggleWishlist = useWishlistStore((state) => state.toggle);
   const compareItems = useCompareStore((state) => state.items);
@@ -56,19 +64,16 @@ export function ProductPurchase({
     ),
     ([name, hex]) => ({ name, hex }),
   );
-  const firstAvailable = variants.find((variant) => variant.stock > 0) ?? variants[0] ?? null;
-
-  const [selectedColor, setSelectedColor] = useState<string | null>(
-    firstAvailable?.color ?? null,
-  );
-  const [selectedSize, setSelectedSize] = useState<string | null>(
-    firstAvailable?.size ?? null,
-  );
-  const [quantity, setQuantity] = useState(1);
-
   const colorVariants = selectedColor
     ? variants.filter((variant) => variant.color === selectedColor)
     : variants;
+  const [selectedSize, setSelectedSize] = useState<string | null>(
+    () => (colorVariants.find((variant) => variant.stock > 0) ?? colorVariants[0])?.size ?? null,
+  );
+  const [quantity, setQuantity] = useState(1);
+
+  const selectedImage =
+    images.find((image) => image.color === selectedColor)?.url ?? product.image;
   const sizes = Array.from(
     new Map(
       colorVariants.filter((variant) => variant.size).map((variant) => [variant.size!, variant]),
@@ -93,14 +98,9 @@ export function ProductPurchase({
   const comparing = hydrated && compareItems.some((entry) => entry.productId === product.id);
 
   function handleColorChange(color: string) {
-    setSelectedColor(color);
-    const candidates = variants.filter((variant) => variant.color === color);
-    const preferred = candidates.find(
-      (variant) => variant.size === selectedSize && variant.stock > 0,
-    );
-    const fallback = candidates.find((variant) => variant.stock > 0) ?? candidates[0];
-    setSelectedSize(preferred?.size ?? fallback?.size ?? null);
-    setQuantity(1);
+    // The detail view remounts this panel per colour, so size and quantity reset
+    // to the first available variant of the new colourway.
+    onColorChange(color);
   }
 
   function handleSizeChange(size: string) {
@@ -121,7 +121,7 @@ export function ProductPurchase({
         slug: product.slug,
         name: product.name,
         brand: product.brand,
-        image: product.image,
+        image: selectedImage,
         variantLabel:
           [selectedVariant.color, selectedVariant.size].filter(Boolean).join(" / ") || "Default",
         price: effectivePrice,
@@ -136,9 +136,7 @@ export function ProductPurchase({
       return;
     }
 
-    toast.success("Added to bag", {
-      description: `${product.name} · ${[selectedVariant.color, selectedVariant.size].filter(Boolean).join(" / ")}`,
-    });
+    openCart();
   }
 
   function handleWishlist() {
@@ -147,7 +145,7 @@ export function ProductPurchase({
       slug: product.slug,
       name: product.name,
       brand: product.brand,
-      image: product.image,
+      image: selectedImage,
       price: effectivePrice,
       compareAtPrice: compareAt,
     });
@@ -163,7 +161,7 @@ export function ProductPurchase({
       slug: product.slug,
       name: product.name,
       brand: product.brand,
-      image: product.image,
+      image: selectedImage,
       price: effectivePrice,
     });
 

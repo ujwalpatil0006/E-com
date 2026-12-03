@@ -107,12 +107,20 @@ export default async function AboutPage() {
               Campaign stories, the people who make the clothes, and the materials we return to
               season after season. Published occasionally, never on a schedule.
             </p>
-            <Link
-              href="/register"
-              className="link-underline mt-8 inline-flex text-[0.64rem] tracking-[0.22em] uppercase"
-            >
-              Join the list
-            </Link>
+            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+              <Link
+                href="/journal"
+                className="link-underline text-[0.64rem] tracking-[0.22em] uppercase"
+              >
+                Read the journal
+              </Link>
+              <Link
+                href="/register"
+                className="link-underline text-[0.64rem] tracking-[0.22em] text-stone uppercase hover:text-ink"
+              >
+                Join the list
+              </Link>
+            </div>
           </div>
         </div>
       </section>

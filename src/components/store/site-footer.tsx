@@ -2,6 +2,8 @@ import Link from "next/link";
 
 import { LogoMark } from "@/components/shared/logo";
 import { siteConfig } from "@/config/site";
+import { formatCurrency } from "@/lib/format";
+import { FREE_SHIPPING_THRESHOLD } from "@/lib/pricing";
 
 const socialIcons = {
   Instagram: "@",
@@ -10,6 +12,29 @@ const socialIcons = {
 };
 
 export function SiteFooter() {
+  const services = [
+    {
+      label: "Shipping",
+      title: `Free express over ${formatCurrency(FREE_SHIPPING_THRESHOLD)}`,
+      note: "Dispatched within 24 hours · 2–5 working days across India.",
+    },
+    {
+      label: "Returns",
+      title: "7-day free returns",
+      note: "Doorstep collection, refunds processed within three working days.",
+    },
+    {
+      label: "Payments",
+      title: "Secure UPI & cards",
+      note: "UPI, Visa, Mastercard and RuPay through encrypted checkout.",
+    },
+    {
+      label: "Client care",
+      title: siteConfig.supportEmail,
+      note: "Monday – Saturday, 9am – 7pm IST. Replies within one working day.",
+    },
+  ];
+
   const columns = [
     {
       title: "Shop",
@@ -33,7 +58,7 @@ export function SiteFooter() {
       title: "The house",
       links: [
         { title: "About VELORA", href: "/about" },
-        { title: "Journal", href: "/about#journal" },
+        { title: "Journal", href: "/journal" },
         { title: "Privacy", href: "/about#privacy" },
         { title: "Terms", href: "/about#terms" },
       ],
@@ -89,17 +114,29 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="border-t border-ink/10 py-8">
-          <Link
-            href="/"
-            aria-label="VELORA home"
-            className="flex items-center gap-4 overflow-hidden"
-          >
-            <LogoMark className="size-7 shrink-0 text-ink" />
-            <span className="font-heading text-[clamp(2.6rem,12vw,9.5rem)] leading-[0.85] tracking-[0.14em] uppercase">
-              Velora
+        <div className="grid gap-8 border-t border-ink/10 py-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+          {services.map((service) => (
+            <div key={service.label}>
+              <p className="eyebrow text-stone">{service.label}</p>
+              <p className="mt-2.5 text-[0.86rem] leading-snug text-ink">{service.title}</p>
+              <p className="mt-1.5 text-[0.72rem] leading-relaxed text-stone">{service.note}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex flex-col gap-5 border-t border-ink/10 py-7 sm:flex-row sm:items-center sm:justify-between">
+          <Link href="/" aria-label="VELORA home" className="flex items-center gap-3">
+            <LogoMark className="size-5 shrink-0 text-ink" />
+            <span className="font-heading text-[0.95rem] tracking-[0.34em] uppercase">
+              {siteConfig.name}
             </span>
           </Link>
+          <p className="text-[0.68rem] leading-relaxed tracking-[0.08em] text-stone">
+            Studio in Mumbai, India — shipping nationwide. Write to{" "}
+            <a href={`mailto:${siteConfig.supportEmail}`} className="link-underline text-ink">
+              {siteConfig.supportEmail}
+            </a>
+          </p>
         </div>
 
         <div className="flex flex-col gap-5 border-t border-ink/10 py-6 text-[0.68rem] tracking-[0.08em] text-stone sm:flex-row sm:items-center sm:justify-between">

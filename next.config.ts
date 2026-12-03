@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
       },
     ],
     formats: ["image/avif", "image/webp"],
+    // The 4K masters keep detail in the gallery zoom, so allow higher-quality variants.
+    qualities: [75, 90, 100],
   },
   turbopack: {
     rules: {

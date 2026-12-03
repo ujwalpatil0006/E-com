@@ -5,8 +5,7 @@ import { notFound } from "next/navigation";
 
 import { Reveal } from "@/components/motion/reveal";
 import { ProductCard } from "@/components/store/product-card";
-import { ProductGallery } from "@/components/store/product-gallery";
-import { ProductPurchase } from "@/components/store/product-purchase";
+import { ProductDetail } from "@/components/store/product-detail";
 import { ProductViewTracker } from "@/components/store/product-view-tracker";
 import { RatingStars } from "@/components/store/rating-stars";
 import { ReviewForm } from "@/components/store/review-form";
@@ -16,6 +15,25 @@ import { getProductBySlug, getRelatedProducts } from "@/server/repositories/cata
 import { getReviewEligibility } from "@/server/services/reviews";
 
 type PageParams = { slug: string };
+
+/** Presentation copy — material care guidance per world of the house. */
+const CARE_GUIDANCE: Record<string, string> = {
+  women:
+    "Dry clean only. Steam rather than press so the surface of the cloth stays even, and store on a wide hanger away from direct light. Knitwear should be folded, never hung.",
+  men:
+    "Dry clean only. Brush the cloth after wear and rest the piece between outings. Store on a wide hanger; cotton ripstop can be machine washed cold, inside out.",
+  footwear:
+    "Brush with a soft horsehair brush after wear and condition twice a season with a neutral cream. Cedar trees hold the shape. Never dry leather near a radiator.",
+  accessories:
+    "Wipe leather with a dry cloth and condition sparingly. Keep tortoiseshell and metal away from alcohol-based cleaners, and store the piece in its dust bag.",
+  beauty:
+    "Store away from direct light and heat. Patch test before first use. For external use only; discontinue if irritation occurs.",
+  tech:
+    "Wipe with a dry microfibre cloth. Keep away from moisture and extreme heat, and charge with the supplied cable only.",
+};
+
+const DEFAULT_CARE =
+  "Care instructions are included with every order. For anything else, our client care team is glad to advise before you buy.";
 
 export async function generateMetadata({
   params,
@@ -95,60 +113,50 @@ export default async function ProductPage({ params }: { params: Promise<PagePara
       </nav>
 
       <div className="container-page pb-16">
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 xl:gap-24">
-          <div>
-            <ProductGallery
-              images={product.images}
-              name={product.name}
-              badge={
-                product.isNewArrival ? "New arrival" : discount > 0 ? `−${discount}%` : undefined
-              }
-            />
+        <ProductDetail
+          images={product.images}
+          product={{
+            id: product.id,
+            slug: product.slug,
+            name: product.name,
+            brand: product.brand.name,
+            basePrice: product.basePrice,
+            compareAtPrice: product.compareAtPrice,
+            image: primaryImage,
+          }}
+          variants={product.variants.map((variant) => ({
+            id: variant.id,
+            size: variant.size,
+            color: variant.color,
+            colorHex: variant.colorHex,
+            price: variant.price,
+            stock: variant.stock,
+            sku: variant.sku,
+          }))}
+          badge={
+            product.isNewArrival ? "New arrival" : discount > 0 ? `−${discount}%` : undefined
+          }
+          flashSale={
+            flashSale
+              ? {
+                  discountPercent: flashSale.discountPercent,
+                  endsAt: flashSale.endsAt,
+                  title: flashSale.title,
+                }
+              : null
+          }
+        >
+          <div className="mb-5 flex items-center gap-3">
+            <RatingStars rating={product.ratingAvg} size="sm" />
+            <a href="#reviews" className="text-[0.65rem] text-stone hover:text-ink">
+              {product.ratingAvg.toFixed(1)} · {formatCompact(product.ratingCount)} reviews
+            </a>
+            <span aria-hidden className="h-3 w-px bg-ink/15" />
+            <span className="text-[0.65rem] text-stone">
+              {formatCompact(product.soldCount)} sold
+            </span>
           </div>
-
-          <div>
-            <div className="mb-5 flex items-center gap-3">
-              <RatingStars rating={product.ratingAvg} size="sm" />
-              <a href="#reviews" className="text-[0.65rem] text-stone hover:text-ink">
-                {product.ratingAvg.toFixed(1)} · {formatCompact(product.ratingCount)} reviews
-              </a>
-              <span aria-hidden className="h-3 w-px bg-ink/15" />
-              <span className="text-[0.65rem] text-stone">
-                {formatCompact(product.soldCount)} sold
-              </span>
-            </div>
-
-            <ProductPurchase
-              product={{
-                id: product.id,
-                slug: product.slug,
-                name: product.name,
-                brand: product.brand.name,
-                basePrice: product.basePrice,
-                compareAtPrice: product.compareAtPrice,
-                image: primaryImage,
-              }}
-              variants={product.variants.map((variant) => ({
-                id: variant.id,
-                size: variant.size,
-                color: variant.color,
-                colorHex: variant.colorHex,
-                price: variant.price,
-                stock: variant.stock,
-                sku: variant.sku,
-              }))}
-              flashSale={
-                flashSale
-                  ? {
-                      discountPercent: flashSale.discountPercent,
-                      endsAt: flashSale.endsAt,
-                      title: flashSale.title,
-                    }
-                  : null
-              }
-            />
-          </div>
-        </div>
+        </ProductDetail>
 
         {/* Details */}
         <section className="mt-20 grid gap-12 border-t border-ink/10 pt-14 lg:grid-cols-[1fr_340px]">
@@ -189,6 +197,28 @@ export default async function ProductPage({ params }: { params: Promise<PagePara
                 ) : null}
               </dl>
             ) : null}
+
+            <div className="mt-10 grid gap-8 border-t border-ink/10 pt-8 sm:grid-cols-2">
+              <div>
+                <p className="eyebrow text-stone">Composition &amp; care</p>
+                <p className="mt-3 text-[0.8rem] leading-7 text-stone">
+                  {CARE_GUIDANCE[product.category.slug] ?? DEFAULT_CARE}
+                </p>
+              </div>
+              <div>
+                <p className="eyebrow text-stone">The house guarantee</p>
+                <p className="mt-3 text-[0.8rem] leading-7 text-stone">
+                  Repairs and alterations are offered for the life of the piece. Returns are free
+                  within seven days of delivery, collected from your door.
+                </p>
+                <Link
+                  href="/contact"
+                  className="link-underline mt-4 inline-flex text-[0.6rem] tracking-[0.2em] uppercase"
+                >
+                  Speak to client care
+                </Link>
+              </div>
+            </div>
           </div>
 
           {product.bundles.length ? (

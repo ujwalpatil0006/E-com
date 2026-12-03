@@ -1,5 +1,6 @@
 import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { AssistantWidget } from "@/components/store/assistant-widget";
+import { CartDrawer } from "@/components/store/cart-drawer";
 import { SiteFooter } from "@/components/store/site-footer";
 import { SiteHeader } from "@/components/store/site-header";
 import { auth } from "@/lib/auth";
@@ -30,6 +31,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       />
       <main className="flex-1">{children}</main>
       <SiteFooter />
+      <CartDrawer />
       <AssistantWidget />
     </div>
   );

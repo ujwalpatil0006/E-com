@@ -12,6 +12,7 @@ import { MobileNav } from "@/components/store/mobile-nav";
 import { SearchDialog } from "@/components/store/search-dialog";
 import { Logo } from "@/components/shared/logo";
 import { useCartStore, cartCount } from "@/stores/cart-store";
+import { useUIStore } from "@/stores/ui-store";
 import { useWishlistStore } from "@/stores/wishlist-store";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { cn } from "@/lib/utils";
@@ -52,6 +53,7 @@ export function SiteHeader({
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const cartItems = useCartStore((state) => state.items);
+  const openCart = useUIStore((state) => state.openCart);
   const wishlistItems = useWishlistStore((state) => state.items);
   const cartQuantity = cartCount(cartItems);
 
@@ -174,9 +176,13 @@ export function SiteHeader({
               ) : null}
             </Link>
 
-            <Link
-              href="/cart"
-              aria-label={hydrated && cartQuantity ? `Bag, ${cartQuantity} items` : "Shopping bag"}
+            <button
+              type="button"
+              onClick={openCart}
+              aria-label={
+                hydrated && cartQuantity ? `Open bag, ${cartQuantity} items` : "Open shopping bag"
+              }
+              aria-haspopup="dialog"
               className="relative grid size-10 place-items-center transition-opacity hover:opacity-60"
             >
               <ShoppingBag className="size-[1.05rem] stroke-[1.3]" />
@@ -185,7 +191,7 @@ export function SiteHeader({
                   {cartQuantity > 9 ? "9+" : cartQuantity}
                 </span>
               ) : null}
-            </Link>
+            </button>
 
             {user ? (
               <div className="hidden sm:block">

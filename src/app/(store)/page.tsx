@@ -4,32 +4,115 @@ import { ArrowRight } from "lucide-react";
 import { EditorialImage } from "@/components/motion/editorial-image";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SplitText } from "@/components/motion/split-text";
+import { journalEntries } from "@/config/journal";
 import { FlashCountdown } from "@/components/store/flash-countdown";
 import { HeroCampaign } from "@/components/store/home/hero-campaign";
+import { Lookbook, type LookbookLook } from "@/components/store/home/lookbook";
 import { ProductCard } from "@/components/store/product-card";
 import { SectionHeading } from "@/components/store/section-heading";
-import { formatCurrency } from "@/lib/format";
+import { formatDate, formatCurrency } from "@/lib/format";
 import {
   getActiveFlashSale,
   getBundles,
   getCategories,
   getFeaturedProducts,
   getNewArrivals,
+  getProductsBySlugs,
   getTrendingProducts,
   toProductCard,
 } from "@/server/repositories/catalog";
 
 const houses = ["Aether", "NOVA Studio", "Lumen", "Kinetik", "Terra", "Atelier 9"];
 
+const LOOK_SLUGS = [
+  "nova-sculpt-blazer",
+  "nova-silk-slip-dress",
+  "kinetik-tempo-training-set",
+  "aether-cloud-knit-cardigan",
+  "kinetik-aero-runner",
+];
+
 export default async function HomePage() {
-  const [featured, trending, newArrivals, flashSale, bundles, categories] = await Promise.all([
-    getFeaturedProducts(8),
-    getTrendingProducts(4),
-    getNewArrivals(4),
-    getActiveFlashSale(),
-    getBundles(2),
-    getCategories(),
-  ]);
+  const [featured, trending, newArrivals, flashSale, bundles, categories, lookProducts] =
+    await Promise.all([
+      getFeaturedProducts(8),
+      getTrendingProducts(4),
+      getNewArrivals(4),
+      getActiveFlashSale(),
+      getBundles(2),
+      getCategories(),
+      getProductsBySlugs(LOOK_SLUGS),
+    ]);
+
+  const lookProduct = (slug: string) => lookProducts.find((product) => product.slug === slug);
+
+  const looks = (
+    [
+      {
+        id: "look-01",
+        label: "Look 01 — The tailoring",
+        caption: "Wool-linen suiting, cut wide and worn soft.",
+        slug: "nova-sculpt-blazer",
+        alt: "A model wearing the sculpted wool blazer",
+        hotspots: [
+          { x: 50, y: 36, label: "The blazer", slug: "nova-sculpt-blazer" },
+        ],
+      },
+      {
+        id: "look-02",
+        label: "Look 02 — The slip",
+        caption: "Bias-cut silk, finished with nothing at all.",
+        slug: "nova-silk-slip-dress",
+        alt: "A model wearing the silk slip dress",
+        hotspots: [{ x: 50, y: 46, label: "The dress", slug: "nova-silk-slip-dress" }],
+      },
+      {
+        id: "look-03",
+        label: "Look 03 — The utility",
+        caption: "Cotton ripstop, tailored enough for the city.",
+        slug: "kinetik-tempo-training-set",
+        alt: "A model wearing the tempo training set",
+        hotspots: [
+          { x: 50, y: 36, label: "The set", slug: "kinetik-tempo-training-set" },
+          { x: 55, y: 88, label: "The runner", slug: "kinetik-aero-runner" },
+        ],
+      },
+      {
+        id: "look-04",
+        label: "Look 04 — The knit",
+        caption: "Hand-finished cable knit in undyed wool.",
+        slug: "aether-cloud-knit-cardigan",
+        alt: "A model wearing the cloud knit cardigan",
+        hotspots: [{ x: 50, y: 58, label: "The cardigan", slug: "aether-cloud-knit-cardigan" }],
+      },
+    ] satisfies (Omit<LookbookLook, "image" | "hotspots"> & {
+      slug: string;
+      hotspots: { x: number; y: number; label: string; slug: string }[];
+    })[]
+  )
+    .map((look) => {
+      const frame = lookProduct(look.slug);
+      if (!frame) return null;
+
+      const hotspots = look.hotspots.flatMap((hotspot) => {
+        const product = lookProduct(hotspot.slug);
+        return product
+          ? [{ x: hotspot.x, y: hotspot.y, label: hotspot.label, product }]
+          : [];
+      });
+
+      if (!hotspots.length) return null;
+
+      return {
+        id: look.id,
+        label: look.label,
+        caption: look.caption,
+        alt: look.alt,
+        image: frame.image,
+        hotspots,
+      } satisfies LookbookLook;
+    })
+    .filter((look): look is LookbookLook => look !== null);
 
   const bySlug = new Map(categories.map((category) => [category.slug, category]));
   const men = bySlug.get("men");
@@ -200,6 +283,24 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* The lookbook */}
+      {looks.length ? (
+        <section className="border-y border-ink/10 bg-sand/30">
+          <div className="container-page py-20 lg:py-28">
+            <Reveal>
+              <SectionHeading
+                eyebrow="Campaign 02 — the looks, annotated"
+                title="Tap the piece"
+                description="Four frames from the Autumn campaign. Every garment is shoppable — open a marker to see the piece, then take it to its page."
+                href="/shop?sort=newest"
+                linkLabel="Shop all pieces"
+              />
+            </Reveal>
+            <Lookbook looks={looks} />
+          </div>
+        </section>
+      ) : null}
 
       {/* New arrivals */}
       <section className="container-page py-20 lg:py-28">
@@ -431,6 +532,75 @@ export default async function HomePage() {
           </div>
         </section>
       ) : null}
+
+      {/* The journal */}
+      <section className="border-t border-ink/10">
+        <div className="container-page py-20 lg:py-28">
+          <Reveal>
+            <SectionHeading
+              eyebrow="The journal"
+              title="Notes from the atelier"
+              href="/journal"
+              linkLabel="All stories"
+            />
+          </Reveal>
+
+          <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-8">
+            {journalEntries.slice(0, 1).map((entry) => (
+              <Reveal key={entry.slug} className="lg:col-span-7">
+                <Link href={`/journal/${entry.slug}`} className="group block">
+                  <EditorialImage
+                    src={entry.image}
+                    alt={entry.imageAlt}
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="aspect-[4/5] w-full lg:aspect-[3/4]"
+                    imageClassName="group-hover:scale-[1.03]"
+                  />
+                  <p className="mt-4 text-[0.56rem] tracking-[0.24em] text-stone uppercase">
+                    {entry.category} · {formatDate(entry.publishedAt)} · {entry.readingTime}
+                  </p>
+                  <h3 className="mt-3 font-heading text-[2rem] leading-tight lg:text-[2.6rem]">
+                    {entry.title}
+                  </h3>
+                  <p className="mt-3 max-w-xl text-sm leading-7 text-stone">{entry.excerpt}</p>
+                </Link>
+              </Reveal>
+            ))}
+
+            <div className="flex flex-col lg:col-span-5 lg:pl-6">
+              {journalEntries.slice(1, 3).map((entry, index) => (
+                <Reveal key={entry.slug} delay={index * 0.06}>
+                  <Link
+                    href={`/journal/${entry.slug}`}
+                    className="group grid grid-cols-[96px_1fr] items-start gap-5 border-b border-ink/10 py-6 first:pt-0"
+                  >
+                    <EditorialImage
+                      src={entry.image}
+                      alt={entry.imageAlt}
+                      sizes="96px"
+                      className="aspect-[4/5] w-full"
+                      parallax={false}
+                      reveal={false}
+                      imageClassName="group-hover:scale-[1.05]"
+                    />
+                    <div>
+                      <p className="text-[0.54rem] tracking-[0.24em] text-stone uppercase">
+                        {entry.category} · {formatDate(entry.publishedAt)}
+                      </p>
+                      <h3 className="mt-2 font-heading text-xl leading-snug transition-colors group-hover:text-clay">
+                        {entry.title}
+                      </h3>
+                      <p className="mt-2 line-clamp-2 text-[0.78rem] leading-6 text-stone">
+                        {entry.excerpt}
+                      </p>
+                    </div>
+                  </Link>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Closing invitation */}
       <section className="border-t border-ink/10 bg-sand/50">
