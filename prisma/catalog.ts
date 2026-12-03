@@ -1,3 +1,5 @@
+import { extraProducts } from "./catalog-expansion";
+
 export type SeedImage = string | { url: string; color?: string };
 
 export type SeedProduct = {
@@ -79,7 +81,7 @@ export const brands = [
   { name: "Atelier 9", slug: "atelier-9", description: "Small-batch luxury and clean beauty." },
 ];
 
-export const products: SeedProduct[] = [
+const coreProducts: SeedProduct[] = [
   {
     name: "Aether Halo Oversized Hoodie",
     slug: "aether-halo-oversized-hoodie",
@@ -219,6 +221,8 @@ export const products: SeedProduct[] = [
       "A daily trainer with a carbon-infused plate, responsive nitrogen foam and a woven upper that disappears on foot. Designed for tempo runs, long walks and everything between.",
     images: [
       `/images/products/kinetik-aero-runner.jpg`,
+      { url: `/images/products/kinetik-aero-runner--midnight.jpg`, color: "Midnight" },
+      { url: `/images/products/kinetik-aero-runner--cloud.jpg`, color: "Cloud" },
       `/images/editorial/footwear.jpg`,
     ],
     colors: [
@@ -248,6 +252,7 @@ export const products: SeedProduct[] = [
       "Clean lines, premium leather and a sculpted rubber sole. The Form Low is the quiet flex that works with tailoring and denim alike.",
     images: [
       `/images/products/kinetik-form-low-sneaker.jpg`,
+      { url: `/images/products/kinetik-form-low-sneaker--black.jpg`, color: "Black" },
       `/images/editorial/footwear.jpg`,
     ],
     colors: [
@@ -275,6 +280,7 @@ export const products: SeedProduct[] = [
       "Pulse reads the room 48,000 times a second and adapts its noise cancelling in real time. Custom 40 mm drivers, spatial audio and 40-hour battery make it a companion for focus and travel.",
     images: [
       `/images/products/lumen-pulse-anc-headphones.jpg`,
+      { url: `/images/products/lumen-pulse-anc-headphones--silver.jpg`, color: "Silver" },
       `/images/editorial/tech.jpg`,
     ],
     colors: [
@@ -303,6 +309,7 @@ export const products: SeedProduct[] = [
       "A titanium-framed smartwatch with a bright AMOLED display, dual-band GPS and a health suite covering sleep, heart rate variability, SpO2 and recovery. Two weeks of battery with always-on display.",
     images: [
       `/images/products/lumen-halo-smartwatch.jpg`,
+      { url: `/images/products/lumen-halo-smartwatch--midnight.jpg`, color: "Midnight" },
       `/images/editorial/tech.jpg`,
     ],
     colors: [
@@ -330,6 +337,7 @@ export const products: SeedProduct[] = [
       "Orbis fills a room with a 360-degree soundstage and tunes itself to its surroundings. A machined aluminium body and woven acoustic fabric make it an object worth leaving out.",
     images: [
       `/images/products/lumen-orbis-speaker.jpg`,
+      { url: `/images/products/lumen-orbis-speaker--chalk.jpg`, color: "Chalk" },
       `/images/editorial/tech.jpg`,
     ],
     colors: [
@@ -357,6 +365,7 @@ export const products: SeedProduct[] = [
       "A 14-inch workstation with a 3K OLED display, 32 GB of unified memory and all-day battery. Built for design, code and creative work without the noise.",
     images: [
       `/images/products/lumen-slate-pro-laptop.jpg`,
+      { url: `/images/products/lumen-slate-pro-laptop--silver.jpg`, color: "Silver" },
       `/images/editorial/tech.jpg`,
     ],
     colors: [
@@ -384,6 +393,7 @@ export const products: SeedProduct[] = [
       "A 22-litre commuter pack in recycled ballistic nylon, with a suspended laptop cradle, magnetic quick-access pocket and a luggage pass-through. Designed to disappear on the back.",
     images: [
       `/images/products/terra-nomad-backpack.jpg`,
+      { url: `/images/products/terra-nomad-backpack--olive.jpg`, color: "Olive" },
       `/images/editorial/accessories.jpg`,
     ],
     colors: [
@@ -410,6 +420,7 @@ export const products: SeedProduct[] = [
       "Wide, architectural frames made from bio-acetate with polarised, category-3 lenses. Lightweight enough for all-day wear and bold enough to carry a look.",
     images: [
       `/images/products/terra-arc-sunglasses.jpg`,
+      { url: `/images/products/terra-arc-sunglasses--black.jpg`, color: "Black" },
       `/images/editorial/accessories.jpg`,
     ],
     colors: [
@@ -482,6 +493,7 @@ export const products: SeedProduct[] = [
       "Ultra-light titanium aviators with a double bridge and blue-light filtering lenses, designed for screen-heavy days and city light.",
     images: [
       `/images/products/lumen-etude-aviator.jpg`,
+      { url: `/images/products/lumen-etude-aviator--gold.jpg`, color: "Gold" },
       `/images/editorial/accessories.jpg`,
     ],
     colors: [
@@ -573,6 +585,7 @@ export const products: SeedProduct[] = [
       "A structured tote in vegetable-tanned leather with a padded 14-inch laptop sleeve, magnetic closure and interior organisation. Ages beautifully with use.",
     images: [
       `/images/products/terra-everyday-tote.jpg`,
+      { url: `/images/products/terra-everyday-tote--black.jpg`, color: "Black" },
       `/images/editorial/accessories.jpg`,
     ],
     colors: [
@@ -598,6 +611,7 @@ export const products: SeedProduct[] = [
       "Tiny earbuds with big sound: adaptive ANC, a transparency mode that sounds natural, and a pocketable case with wireless charging. Up to 32 hours total playback.",
     images: [
       `/images/products/lumen-studio-buds.jpg`,
+      { url: `/images/products/lumen-studio-buds--graphite.jpg`, color: "Graphite" },
       `/images/editorial/tech.jpg`,
     ],
     colors: [
@@ -822,3 +836,5 @@ export const products: SeedProduct[] = [
     newArrival: true,
   },
 ];
+
+export const products: SeedProduct[] = [...coreProducts, ...extraProducts];
