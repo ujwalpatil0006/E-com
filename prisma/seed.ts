@@ -18,6 +18,12 @@ const prisma = new PrismaClient({
 });
 
 async function main() {
+  const existing = await prisma.product.count();
+  if (existing > 0) {
+    console.log(`Database already seeded (${existing} products). Skipping seed.`);
+    return;
+  }
+
   console.log("Resetting VELORA data…");
 
   await prisma.$executeRawUnsafe(`

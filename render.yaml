@@ -1,15 +1,23 @@
+databases:
+  - name: velora-db
+    databaseName: velora
+    plan: free
+
 services:
   - type: web
     name: velora
     runtime: node
     plan: free
     buildCommand: pnpm install --frozen-lockfile && pnpm exec prisma generate && pnpm build
+    preDeployCommand: pnpm exec prisma migrate deploy
     startCommand: pnpm start
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: velora-db
+          property: connectionString
       - key: AUTH_SECRET
         generateValue: true
       - key: AUTH_URL

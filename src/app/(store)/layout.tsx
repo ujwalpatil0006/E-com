@@ -6,8 +6,25 @@ import { SiteHeader } from "@/components/store/site-header";
 import { auth } from "@/lib/auth";
 import { getCategories } from "@/server/repositories/catalog";
 
+export const dynamic = "force-dynamic";
+
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
-  const [session, categories] = await Promise.all([auth(), getCategories()]);
+  // Degrade gracefully when the database or auth secret is not configured, so a
+  // misconfigured deploy renders an empty shell instead of throwing a 500.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let session: any = null;
+  let categories: Awaited<ReturnType<typeof getCategories>> = [];
+
+  try {
+    [session, categories] = await Promise.all([
+      auth() as Promise<any>,
+      getCategories(),
+    ]);
+  } catch {
+    session = null;
+    categories = [];
+  }
+
   const user = session?.user
     ? {
         name: session.user.name,

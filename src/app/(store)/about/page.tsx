@@ -28,7 +28,12 @@ const principles = [
 ];
 
 export default async function AboutPage() {
-  const categories = await getCategories();
+  let categories: Awaited<ReturnType<typeof getCategories>> = [];
+  try {
+    categories = await getCategories();
+  } catch {
+    categories = [];
+  }
   const hero = categories.find((category) => category.slug === "women")?.image ?? "";
   const detail = categories.find((category) => category.slug === "accessories")?.image ?? hero;
 
