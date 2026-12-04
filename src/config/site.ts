@@ -9,11 +9,12 @@ export const siteConfig = {
   currency: "INR",
   supportEmail: "care@velora.shop",
   nav: [
-    { title: "New In", href: "/shop?sort=newest" },
+    { title: "New Arrivals", href: "/shop?sort=newest" },
     { title: "Women", href: "/shop?category=women" },
     { title: "Men", href: "/shop?category=men" },
-    { title: "Tech", href: "/shop?category=tech" },
-    { title: "Deals", href: "/deals" },
+    { title: "Accessories", href: "/shop?category=accessories" },
+    { title: "Collections", href: "/shop" },
+    { title: "Sale", href: "/deals" },
   ],
   footer: {
     shop: [

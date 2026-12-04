@@ -38,10 +38,7 @@ export function MobileNav({ open, onOpenChange, categories, user }: MobileNavPro
     };
   }, [open, onOpenChange]);
 
-  const primaryLinks = [
-    { title: "New collection", href: "/shop?sort=newest" },
-    ...siteConfig.nav.filter((item) => item.title !== "New In"),
-  ];
+  const primaryLinks = siteConfig.nav;
 
   return (
     <AnimatePresence>

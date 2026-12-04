@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Clock3, Sparkles, Tag, Zap } from "lucide-react";
 
+import { EditorialImage } from "@/components/motion/editorial-image";
+import { Reveal } from "@/components/motion/reveal";
 import { FlashCountdown } from "@/components/store/flash-countdown";
 import { ProductCard } from "@/components/store/product-card";
 import { SectionHeading } from "@/components/store/section-heading";
-import { Button } from "@/components/ui/button";
 import { formatCurrency, formatDate } from "@/lib/format";
 import {
   getActiveFlashSale,
@@ -16,8 +16,8 @@ import {
 import { getActiveCoupons } from "@/server/repositories/promotions";
 
 export const metadata: Metadata = {
-  title: "Deals",
-  description: "Flash sales, member coupons and bundle savings on VELORA.",
+  title: "The private sale",
+  description: "Flash edits, member coupons and bundle savings on VELORA.",
 };
 
 export default async function DealsPage() {
@@ -32,38 +32,40 @@ export default async function DealsPage() {
     flashSale?.items.map((item) => ({ ...item, product: toProductCard(item.product) })) ?? [];
 
   return (
-    <div>
-      <section className="relative overflow-hidden bg-ink text-white">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-80"
-          style={{
-            background:
-              "radial-gradient(circle at 12% 18%, rgba(102,88,245,0.5), transparent 40%), radial-gradient(circle at 86% 82%, rgba(82,214,216,0.3), transparent 44%)",
-          }}
-        />
-        <div className="relative mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-10 lg:py-20">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-card/5 px-3 py-1.5 text-[0.66rem] font-medium tracking-[0.16em] text-white/75 uppercase">
-            <Zap className="size-3.5 text-cyan-brand" />
-            Limited time
-          </div>
-          <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+    <div className="overflow-clip">
+      {/* Sale masthead */}
+      <section className="border-b border-ink/10">
+        <div className="container-page py-14 lg:py-20">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-2 text-[0.58rem] tracking-[0.22em] text-stone uppercase"
+          >
+            <Link href="/" className="transition-colors hover:text-ink">
+              Home
+            </Link>
+            <span aria-hidden>/</span>
+            <span className="text-ink">The private sale</span>
+          </nav>
+
+          <div className="mt-8 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
             <div>
-              <h1 className="font-heading text-4xl leading-[1.02] font-normal tracking-tight sm:text-5xl lg:text-6xl">
-                {flashSale ? flashSale.title : "The deal edit"}
+              <p className="eyebrow text-stone">
+                {flashSale ? `Limited window — ${flashSale.discountPercent}% off` : "Limited window"}
+              </p>
+              <h1 className="display-lg mt-5 max-w-2xl">
+                {flashSale ? flashSale.title : "The private sale"}
               </h1>
-              <p className="mt-4 max-w-lg text-sm leading-relaxed text-white/60 sm:text-base">
+              <p className="mt-5 max-w-lg text-sm leading-relaxed text-stone">
                 {flashSale?.description ??
-                  "Member pricing, end-of-run pieces and bundles worth waiting for."}
+                  "Member pricing, end-of-run pieces and pairs worth buying together. When the window closes, prices return to where they began."}
               </p>
             </div>
+
             {flashSale ? (
-              <div className="flex flex-col gap-3 lg:items-end">
+              <div className="flex flex-col gap-3 border-t border-ink/10 pt-6 lg:items-end lg:border-t-0 lg:pt-0">
                 <FlashCountdown endsAt={flashSale.endsAt} />
-                <p className="flex items-center gap-1.5 text-[0.68rem] text-white/50">
-                  <Clock3 className="size-3.5" />
-                  Ends {formatDate(flashSale.endsAt)} · {flashSale.discountPercent}% off selected
-                  pieces
+                <p className="text-[0.6rem] tracking-[0.18em] text-stone uppercase">
+                  Closes {formatDate(flashSale.endsAt)}
                 </p>
               </div>
             ) : null}
@@ -72,63 +74,63 @@ export default async function DealsPage() {
       </section>
 
       {flashItems.length ? (
-        <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-10">
-          <SectionHeading
-            eyebrow="The drop"
-            title="Flash sale"
-            description="Discounted for a short window only. Prices return to normal when the timer ends."
-          />
-          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+        <section className="container-page py-16 lg:py-24">
+          <Reveal>
+            <SectionHeading
+              eyebrow="The drop"
+              title="Inside the window"
+              description="Reduced for the length of the countdown only. Sizes are limited to what remains."
+              href="/shop?sort=popular"
+              linkLabel="All best sellers"
+            />
+          </Reveal>
+          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-4 lg:gap-x-6">
             {flashItems.map((item) => (
-              <div key={item.id} className="relative">
-                <span className="absolute -top-2 left-2 z-10 rounded-full bg-primary px-2.5 py-1 text-[0.6rem] font-semibold text-white shadow-sm">
-                  −{flashSale?.discountPercent}% flash
-                </span>
-                <ProductCard
-                  product={item.product}
-                  priceOverride={item.salePrice}
-                  className="rounded-sm border border-border/60 bg-card p-2"
-                />
-              </div>
+              <Reveal key={item.id}>
+                <ProductCard product={item.product} priceOverride={item.salePrice} />
+              </Reveal>
             ))}
           </div>
         </section>
       ) : null}
 
       {coupons.length ? (
-        <section className="border-y border-border bg-card">
-          <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <p className="font-mono text-[0.65rem] tracking-[0.22em] text-primary uppercase">
-                  Stack the savings
-                </p>
-                <h2 className="mt-1.5 font-heading text-2xl font-normal text-ink">
-                  Live coupons
-                </h2>
-              </div>
-              <p className="text-xs text-muted-foreground">Apply at checkout</p>
-            </div>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {coupons.map((coupon) => (
-                <div
-                  key={coupon.id}
-                  className="relative overflow-hidden rounded-sm border border-dashed border-primary/35 bg-primary/[0.03] p-4"
-                >
-                  <div className="flex items-center justify-between">
-                    <Tag className="size-4 text-primary" />
-                    <span className="text-[0.6rem] text-muted-foreground">
-                      Min {formatCurrency(coupon.minOrderValue)}
-                    </span>
-                  </div>
-                  <p className="mt-3 font-mono text-sm font-semibold tracking-wide text-ink">
-                    {coupon.code}
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">{coupon.description}</p>
-                  <p className="mt-2 text-[0.62rem] text-muted-foreground">
-                    Expires {formatDate(coupon.expiresAt)}
-                  </p>
+        <section className="border-y border-ink/10 bg-sand/40">
+          <div className="container-page py-16 lg:py-20">
+            <Reveal>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="eyebrow text-stone">Apply at checkout</p>
+                  <h2 className="display-md mt-4">Live codes</h2>
                 </div>
+                <p className="text-[0.62rem] tracking-[0.18em] text-stone uppercase">
+                  One per order
+                </p>
+              </div>
+            </Reveal>
+
+            <div className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+              {coupons.map((coupon, index) => (
+                <Reveal key={coupon.id} delay={index * 0.05}>
+                  <div className="flex items-start justify-between gap-6 border-t border-ink/15 pt-4">
+                    <div>
+                      <p className="font-mono text-sm tracking-[0.16em] text-ink">{coupon.code}</p>
+                      <p className="mt-1.5 max-w-xs text-[0.78rem] leading-6 text-stone">
+                        {coupon.description ?? "Valid on selected pieces."}
+                      </p>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <p className="text-[0.62rem] tracking-[0.14em] text-ink uppercase">
+                        {coupon.minOrderValue > 0
+                          ? `Min ${formatCurrency(coupon.minOrderValue)}`
+                          : "No minimum"}
+                      </p>
+                      <p className="mt-1 text-[0.58rem] tracking-[0.12em] text-stone uppercase">
+                        Until {formatDate(coupon.expiresAt)}
+                      </p>
+                    </div>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -136,91 +138,117 @@ export default async function DealsPage() {
       ) : null}
 
       {discounted.length ? (
-        <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-10">
-          <SectionHeading
-            eyebrow="Price drops"
-            title="Marked down"
-            description="Best sellers at their lowest price this season."
-            href="/shop"
-          />
-          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+        <section className="container-page py-16 lg:py-24">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Price drops"
+              title="Marked down"
+              description="Best sellers at their lowest of the season."
+              href="/shop"
+              linkLabel="Shop everything"
+            />
+          </Reveal>
+          <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-4 lg:gap-x-6">
             {discounted.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <Reveal key={product.id}>
+                <ProductCard product={product} />
+              </Reveal>
             ))}
           </div>
         </section>
       ) : null}
 
       {bundles.length ? (
-        <section className="mx-auto max-w-[1440px] px-4 pb-16 sm:px-6 lg:px-10">
-          <SectionHeading
-            eyebrow="Better together"
-            title="Bundle and save"
-            description="Curated pairings with 12% off when you buy the set."
-          />
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {bundles.map((bundle) => {
-              const bundledPrice = bundle.bundledProduct.variants.length
-                ? Math.min(...bundle.bundledProduct.variants.map((variant) => variant.price))
-                : bundle.bundledProduct.basePrice;
-              const total = Math.round(
-                (bundle.product.basePrice + bundledPrice) * (1 - bundle.discountPercent / 100),
-              );
-              return (
-                <Link
-                  key={bundle.id}
-                  href={`/product/${bundle.product.slug}`}
-                  className="group rounded-sm border border-border bg-card p-3 transition-colors hover:border-primary/40"
-                >
-                  <div className="flex gap-2">
-                    {[bundle.product, bundle.bundledProduct].map((product) => (
-                      <div
-                        key={product.id}
-                        className="relative aspect-[4/5] w-1/2 overflow-hidden rounded-sm bg-muted"
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={product.images[0]?.url ?? ""}
-                          alt={product.name}
-                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        <section className="border-t border-ink/10">
+          <div className="container-page py-16 lg:py-24">
+            <Reveal>
+              <SectionHeading
+                eyebrow="Styled together"
+                title="Buy the look"
+                description="Pieces the house pairs by instinct — priced as a set."
+              />
+            </Reveal>
+
+            <div className="mt-12 grid gap-8 lg:grid-cols-2 lg:gap-10">
+              {bundles.map((bundle, index) => {
+                const paired = bundle.bundledProduct;
+                const pairedPrice = paired.variants.length
+                  ? Math.min(...paired.variants.map((variant) => variant.price))
+                  : paired.basePrice;
+                const total = Math.round(
+                  (bundle.product.basePrice + pairedPrice) * (1 - bundle.discountPercent / 100),
+                );
+
+                return (
+                  <Reveal key={bundle.id} delay={index * 0.05}>
+                    <Link
+                      href={`/product/${bundle.product.slug}`}
+                      className="group grid gap-5 border-t border-ink/15 pt-6 sm:grid-cols-[1.1fr_1fr]"
+                    >
+                      <div className="relative aspect-[4/5] overflow-hidden bg-muted">
+                        <EditorialImage
+                          src={bundle.product.images[0]?.url ?? paired.images[0]?.url ?? ""}
+                          alt={bundle.product.name}
+                          sizes="(max-width: 640px) 100vw, 28vw"
+                          className="h-full w-full"
+                          parallax={false}
+                          reveal={false}
+                          imageClassName="group-hover:scale-[1.03]"
                         />
                       </div>
-                    ))}
-                  </div>
-                  <p className="mt-3 line-clamp-2 text-sm font-medium text-ink">{bundle.name}</p>
-                  <div className="mt-1.5 flex items-center gap-2">
-                    <span className="text-sm font-semibold text-ink">{formatCurrency(total)}</span>
-                    <span className="rounded-full bg-primary/10 px-1.5 py-0.5 text-[0.6rem] font-semibold text-primary">
-                      −{bundle.discountPercent}%
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
+                      <div className="flex flex-col justify-between">
+                        <div>
+                          <p className="text-[0.56rem] tracking-[0.24em] text-stone uppercase">
+                            Save {bundle.discountPercent}%
+                          </p>
+                          <h3 className="mt-2 font-heading text-xl leading-tight sm:text-2xl">
+                            {bundle.name}
+                          </h3>
+                          <p className="mt-2 text-xs leading-relaxed text-stone">
+                            {bundle.product.name} with {paired.name}
+                          </p>
+                        </div>
+                        <div className="mt-6">
+                          <div className="flex items-baseline gap-2">
+                            <span className="text-sm tabular-nums">{formatCurrency(total)}</span>
+                            <span className="text-[0.68rem] tabular-nums text-stone line-through">
+                              {formatCurrency(bundle.product.basePrice + pairedPrice)}
+                            </span>
+                          </div>
+                          <span className="link-underline mt-3 inline-flex text-[0.6rem] tracking-[0.22em] uppercase">
+                            Shop the set
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  </Reveal>
+                );
+              })}
+            </div>
           </div>
         </section>
       ) : null}
 
-      <section className="mx-auto max-w-[1440px] px-4 pb-16 sm:px-6 lg:px-10">
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-sm bg-ink px-6 py-8 text-white sm:px-8">
+      {/* Closing invitation */}
+      <section className="bg-ink text-ivory">
+        <div className="container-page grid items-center gap-10 py-14 lg:grid-cols-[1.3fr_1fr] lg:py-20">
           <div>
-            <p className="flex items-center gap-1.5 text-[0.65rem] tracking-[0.2em] text-cyan-brand uppercase">
-              <Sparkles className="size-3.5" />
-              Members save more
-            </p>
-            <h2 className="mt-2 font-heading text-2xl font-normal">
-              Join VELORA for early access to every drop.
+            <p className="eyebrow text-ivory/60">VELORA Circle</p>
+            <h2 className="display-md mt-4 max-w-lg">
+              Members see the sale <em className="font-normal italic">first.</em>
             </h2>
           </div>
-          <Button
-            className="h-10 gap-2 bg-card px-5 text-sm font-semibold text-ink hover:bg-card/90"
-            render={
-              <Link href="/register">
-                Create account
-                <ArrowRight className="size-4" />
-              </Link>
-            }
-          />
+          <div className="flex flex-col items-start gap-4 lg:items-end">
+            <Link
+              href="/register"
+              className="inline-flex h-11 items-center justify-center bg-ivory px-7 text-[0.62rem] tracking-[0.24em] text-ink uppercase transition-colors hover:bg-sand"
+            >
+              Join the house
+            </Link>
+            <p className="max-w-xs text-[0.7rem] leading-relaxed text-ivory/60 lg:text-right">
+              Early access, private previews and priority on every limited run.
+            </p>
+          </div>
         </div>
       </section>
     </div>

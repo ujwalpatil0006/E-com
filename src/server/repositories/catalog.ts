@@ -419,6 +419,55 @@ export async function getCatalogFacets() {
   };
 }
 
+export type StorefrontReview = {
+  id: string;
+  rating: number;
+  title: string | null;
+  comment: string;
+  createdAt: Date;
+  author: string;
+  images: string[];
+  product: { name: string; slug: string; image: string };
+};
+
+/** Real, published client notes — never invented testimonials. */
+export async function getStorefrontReviews(limit = 3): Promise<StorefrontReview[]> {
+  const reviews = await db.review.findMany({
+    where: {
+      rating: { gte: 4 },
+      product: { status: "ACTIVE", deletedAt: null },
+    },
+    orderBy: { createdAt: "desc" },
+    take: limit,
+    include: {
+      user: { select: { name: true } },
+      images: { take: 2 },
+      product: {
+        select: {
+          name: true,
+          slug: true,
+          images: { orderBy: { sortOrder: "asc" }, take: 1, select: { url: true } },
+        },
+      },
+    },
+  });
+
+  return reviews.map((review) => ({
+    id: review.id,
+    rating: review.rating,
+    title: review.title,
+    comment: review.comment,
+    createdAt: review.createdAt,
+    author: review.user.name?.split(" ")[0] ?? "A client",
+    images: review.images.map((image) => image.url),
+    product: {
+      name: review.product.name,
+      slug: review.product.slug,
+      image: review.product.images[0]?.url ?? "/placeholder.svg",
+    },
+  }));
+}
+
 export async function getDiscountedProducts(limit = 8) {
   const products = await db.product.findMany({
     where: {

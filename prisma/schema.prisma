@@ -598,6 +598,15 @@ model Notification {
   @@map("notifications")
 }
 
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  source    String   @default("storefront")
+  createdAt DateTime @default(now())
+
+  @@map("newsletter_subscribers")
+}
+
 model ReturnRequest {
   id           String       @id @default(cuid())
   orderId      String
