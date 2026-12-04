@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: velora
+    runtime: node
+    plan: free
+    buildCommand: pnpm install --frozen-lockfile && pnpm exec prisma generate && pnpm build
+    startCommand: pnpm start
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: AUTH_URL
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false
+      - key: AUTH_TRUST_HOST
+        value: true
