@@ -16,11 +16,22 @@ const createPrismaClient = () => {
 };
 
 const globalForPrisma = globalThis as unknown as {
-  prisma: ReturnType<typeof createPrismaClient> | undefined;
+  prisma: PrismaClient | undefined;
 };
 
-export const db = globalForPrisma.prisma ?? createPrismaClient();
+const getPrismaClient = () => {
+  globalForPrisma.prisma ??= createPrismaClient();
 
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = db;
-}
+  return globalForPrisma.prisma;
+};
+
+// The client is created on first query instead of at import time: route modules are
+// evaluated during `next build`, and we do not want the build to require DATABASE_URL.
+export const db = new Proxy({} as PrismaClient, {
+  get(_target, property) {
+    const client = getPrismaClient();
+    const value = Reflect.get(client, property, client);
+
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});
